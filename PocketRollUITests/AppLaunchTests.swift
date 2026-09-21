@@ -2,12 +2,12 @@ import XCTest
 
 final class AppLaunchTests: XCTestCase {
     @MainActor
-    func testFoundationLaunchesWithoutRequestingPermissions() {
+    func testCameraLaunchesWithoutAutomaticallyRequestingPermissions() {
         let app = XCUIApplication()
         app.launch()
 
         XCTAssertTrue(app.staticTexts["app.brand"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["app.foundationStatus"].exists)
+        XCTAssertTrue(app.staticTexts["camera.notice"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.alerts.count, 0)
         XCTAssertTrue(app.buttons["camera.shutter"].exists)
         XCTAssertFalse(app.buttons["camera.shutter"].isEnabled)

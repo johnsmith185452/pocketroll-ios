@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 1 — Design system and camera shell
+## Current phase: 2 — Camera architecture
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 1 SCOPE | Graphite/paper tokens, monospace HUD, viewfinder housing, shutter primitive, adaptive scrollable shell reviewed |
-| WINDOWS CHECKS | PASS | Repository checks, workflow YAML parse and Bash syntax passed |
-| MACOS CI | PASS | [Run 35589592568](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35589592568), commit `d20bdb8e133a6c250aefb401a0493da69041d638`, built and passed 2 UI tests |
-| SIMULATOR QA | PASS — LIMITED MATRIX | Codex inspected normal and largest-text screenshots on iPhone 17e simulator; header wrapping and safe-area scroll issues resolved. Broader device/VoiceOver matrix pending |
+| CODE COMPLETE | YES — PHASE 2 SCOPE | AVFoundation actor, preview/rotation bridge, permission UI, capture, focus, zoom, flash, lifecycle, immutable original storage and unit tests reviewed |
+| WINDOWS CHECKS | PASS | Repository checks, YAML/source/target wiring and camera permission text passed static checks; no TODO/force-unwrap/cast workarounds found |
+| MACOS CI | PENDING FOR PHASE 2 | Phase 1 passed; new camera code not yet compiled |
+| SIMULATOR QA | PENDING FOR PHASE 2 | Permission/unavailable UI and new unit-test target need macOS execution |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Phase 1 machine gates and limited screenshot review passed. Proceed to Phase 2 camera implementation. Physical camera, controls and remaining product features are not yet implemented.
+Review Phase 2, run portable checks, commit/push and fix macOS CI if needed. Inspect simulator notice layouts. Real capture, lens/zoom/focus/flash/orientation, interruption recovery and performance require physical iPhone QA. Then proceed to Phase 3 if machine gates pass.
 
 ## Passed phase evidence
 

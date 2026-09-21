@@ -29,3 +29,13 @@ The Phase 0 app has no network SDK, analytics, advertising, purchases or access 
 ## D007 — Safe local location and repository
 
 Create the project in `C:\Users\endri\Projects\pocketroll-ios`, outside OneDrive synchronization. Preserve the original empty Codex workspace. GitHub remote is `johnsmith185452/pocketroll-ios`, verified private at creation. GitHub CLI credentials live in the Windows credential store. Git commits use the user's existing Git identity.
+
+## D008 — Camera ownership and baseline scope
+
+One actor owns AVFoundation session/device configuration, capture and lifecycle operations off the UI actor. A small immutable preview bridge is explicitly unchecked Sendable because the main-actor preview layer must attach to the same session; it does not expose configuration methods. Per-photo delegates protect result/continuation state with a lock and stay retained until capture completion. The UI controller is main-actor isolated and uses explicit mutually exclusive stages.
+
+Start with the rear wide-angle camera, bounded digital zoom up to the hardware limit or 3×, supported flash modes and tap focus. No microphone, video, lens-switching, or shutter-sound suppression is needed. Use iOS-17 rotation coordinator APIs (within the iOS-18 baseline) for preview/capture orientation, and check supported rotation angles. Review against [Apple's camera architecture](https://developer.apple.com/documentation/avfoundation/avcam-building-a-camera-app) and [capture delegate contract](https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate); the current full Apple sample itself targets a newer OS and is not imported.
+
+## D009 — Preserve originals before Rolls
+
+Original storage starts in Phase 2 so early captures are not disposable. Write original JPEG bytes to a unique temporary file, then rename to a never-overwritten `Captures/<UUID>/original.jpg`. Capture identity/timestamp remain attached. A storage failure retains the bytes in the controller and offers retry without recapture. Rolls metadata/recovery indexing arrives in Phase 7; early originals remain on disk meanwhile. Preview decoding uses ImageIO downsampling off the main actor, bounded to 1400 pixels. No film processing or destructive normalization touches original bytes.

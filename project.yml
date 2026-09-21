@@ -33,9 +33,21 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
+        NSCameraUsageDescription: Allow camera access to capture photos with POCKET 01.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+  PocketRollTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PocketRollTests
+    dependencies:
+      - target: PocketRoll
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endriartono.pocketroll.tests
+        GENERATE_INFOPLIST_FILE: YES
   PocketRollUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -52,6 +64,7 @@ schemes:
     build:
       targets:
         PocketRoll: all
+        PocketRollTests: [test]
         PocketRollUITests: [test]
     run:
       config: Debug
@@ -59,6 +72,8 @@ schemes:
       config: Debug
       gatherCoverageData: true
       targets:
+        - name: PocketRollTests
+          parallelizable: false
         - name: PocketRollUITests
           parallelizable: false
     archive:
