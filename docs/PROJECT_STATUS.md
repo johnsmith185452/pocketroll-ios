@@ -8,8 +8,8 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 1 SCOPE | Graphite/paper tokens, monospace HUD, viewfinder housing, shutter primitive, adaptive scrollable shell reviewed |
 | WINDOWS CHECKS | PASS | Repository checks, workflow YAML parse and Bash syntax passed |
-| MACOS CI | PASS BEFORE VISUAL FIX; RECHECK PENDING | [Run 35588313516](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35588313516), commit `78d799e`, built and passed 2 UI tests |
-| SIMULATOR QA | VISUAL FIX IN REVIEW | Normal layout inspected; largest-text scroll exposed status-bar bleed, now clipped at the scroll boundary; updated screenshots pending |
+| MACOS CI | PASS BEFORE HEADER FIX; RECHECK PENDING | [Run 35588971348](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35588971348), commit `3950a96`, built and passed 2 UI tests |
+| SIMULATOR QA | HEADER FIX IN REVIEW | Screenshot confirms status-bar clipping fixed. Largest-text header now stacks vertically; only decorative engraving is capped and hidden from VoiceOver. Updated screenshots pending |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 

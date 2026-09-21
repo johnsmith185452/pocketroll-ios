@@ -28,6 +28,8 @@ struct CameraScreen: View {
 
                     HStack {
                         TechnicalLabel("01 / DIGITAL INSTRUMENT")
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .accessibilityHidden(true)
                         Spacer()
                         TechnicalLabel("1×", color: PocketTheme.paper)
                     }
