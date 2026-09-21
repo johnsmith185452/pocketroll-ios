@@ -31,7 +31,7 @@ final class CameraStateMachineTests: XCTestCase {
         let pending = PendingCapture(data: Data([1]), id: request.id, createdAt: request.createdAt)
         XCTAssertTrue(machine.transition(to: .processing(pending)))
         let unrelated = CapturedPhoto(id: UUID(), createdAt: request.createdAt, originalURL: URL(fileURLWithPath: "/test/original.jpg"))
-        XCTAssertFalse(machine.transition(to: .revealed(unrelated)))
+        XCTAssertFalse(machine.transition(to: .ejecting(unrelated)))
     }
 
     func testSaveRetryPreservesOriginalThroughToReveal() {
@@ -42,6 +42,10 @@ final class CameraStateMachineTests: XCTestCase {
         XCTAssertFalse(machine.transition(to: .processing(PendingCapture(data: Data([9])))))
         XCTAssertTrue(machine.transition(to: .processing(pending)))
         let photo = CapturedPhoto(id: request.id, createdAt: request.createdAt, originalURL: URL(fileURLWithPath: "/test/original.jpg"))
+        XCTAssertTrue(machine.transition(to: .ejecting(photo)))
+        XCTAssertFalse(machine.transition(to: .suspended))
+        let unrelated = CapturedPhoto(id: UUID(), createdAt: request.createdAt, originalURL: photo.originalURL)
+        XCTAssertFalse(machine.transition(to: .revealed(unrelated)))
         XCTAssertTrue(machine.transition(to: .revealed(photo)))
         XCTAssertTrue(machine.transition(to: .suspended))
     }

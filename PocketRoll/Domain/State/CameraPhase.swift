@@ -7,6 +7,7 @@ enum CameraPhase: Equatable {
     case focusing
     case capturing(CaptureRequest)
     case processing(PendingCapture)
+    case ejecting(CapturedPhoto)
     case revealed(CapturedPhoto)
     case suspended
     case interrupted
@@ -30,7 +31,7 @@ enum CameraPhase: Equatable {
 
     var ownsPhoto: Bool {
         switch self {
-        case .capturing, .processing, .revealed, .saveFailed: true
+        case .capturing, .processing, .ejecting, .revealed, .saveFailed: true
         default: false
         }
     }
@@ -43,6 +44,7 @@ enum CameraPhase: Equatable {
         case .focusing: "FOCUS"
         case .capturing: "EXPOSING"
         case .processing: "KEEPING ORIGINAL"
+        case .ejecting: "EJECTING"
         case .revealed: "ORIGINAL SAFE"
         case .suspended: "PAUSED"
         case .interrupted: "INTERRUPTED"

@@ -115,6 +115,11 @@ final class CameraController {
         await openCamera()
     }
 
+    func finishEjection(for id: UUID) {
+        guard case .ejecting(let photo) = phase, photo.id == id else { return }
+        phase = .revealed(photo)
+    }
+
     func setZoom(_ value: Double) async {
         guard phase == .ready else { return }
         do { zoomFactor = try await hardware.zoom(to: value) }
@@ -138,7 +143,7 @@ final class CameraController {
         do {
             let photo = try await originals.save(pending)
             await hardware.stop()
-            phase = .revealed(photo)
+            phase = .ejecting(photo)
         } catch {
             await hardware.stop()
             phase = .saveFailed(pending, error.localizedDescription)

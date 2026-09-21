@@ -43,6 +43,7 @@ final class CameraControllerTests: XCTestCase {
         XCTAssertTrue(controller.phase.ownsPhoto)
         await controller.setActive(true)
         await controller.retrySave()
+        controller.finishEjection(for: pending.id)
         guard case .revealed(let photo) = controller.phase else {
             return XCTFail("The retry should finish the same capture.")
         }

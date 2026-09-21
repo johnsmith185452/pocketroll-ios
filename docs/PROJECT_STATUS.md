@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 3 — Mechanical feedback and capture transitions
+## Current phase: 4 — Photo ejection
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 3 SCOPE | Capture IDs, transition validation, shutter event feedback, Core Haptics/fallback, generated sound and Reduce Motion shutter pulse reviewed |
-| WINDOWS CHECKS | PASS | Repository checks, generated WAV validation and Swift delimiter inspection passed; no forced casts/unwraps or TODO workarounds found |
-| MACOS CI | PASS | [Run 35593541614](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35593541614), commit `9b9c068fd478c1674d569acceb37a15bb0807f99`: build, 14 unit tests and 2 UI tests passed |
-| SIMULATOR QA | AUTOMATED CHECKS PASS | State/resource tests and launch/accessibility UI tests passed. Tactile/audio quality and shutter-event hardware timing remain unverified |
+| CODE COMPLETE | YES — PHASE 4 SCOPE | Adaptive paper ejection, identity-checked completion, undeveloped tones and Reduce Motion path; explicitly labeled simulator-only fixture |
+| WINDOWS CHECKS | PASS | Repository checks and four portable simulator-selector tests passed; these do not compile Swift |
+| MACOS CI | PENDING | Phase 4 implementation has not yet run on macOS |
+| SIMULATOR QA | PENDING | New capture/ejection UI tests and screenshots await execution |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Phase 3 machine gates passed. Proceed to photo ejection in Phase 4, including an explicitly labeled, Debug-simulator-only capture fixture for automated visual checks. Custom sound stays off by default pending device tuning; haptics have a system fallback.
+Pass Phase 4 build/tests and inspect screenshots. Phase 5 will extend the brief undeveloped ejection into time/hold/shake development. The simulator fixture is a generated color target, not evidence of camera hardware behavior. It is compiled out of device and Release builds.
 
 ## Passed phase evidence
 

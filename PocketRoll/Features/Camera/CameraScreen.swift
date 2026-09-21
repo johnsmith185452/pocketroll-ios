@@ -4,13 +4,19 @@ struct CameraScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.openURL) private var openURL
-    @State private var model = CameraController()
+    @State private var model = AppDependencies.camera()
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: PocketTheme.Space.section) {
                     CameraHUD()
+                    #if DEBUG && targetEnvironment(simulator)
+                    if SimulatorCaptureFixture.isEnabled {
+                        TechnicalLabel("SIMULATOR TEST FRAME", color: PocketTheme.accent)
+                            .accessibilityIdentifier("camera.fixtureLabel")
+                    }
+                    #endif
 
                     ViewfinderHousing {
                         viewfinder
@@ -41,6 +47,7 @@ struct CameraScreen: View {
                         InstrumentButton(title: "Next photo") {
                             Task { await model.nextPhoto() }
                         }
+                        .accessibilityIdentifier("photo.next")
                     }
 
                     Rectangle()
@@ -83,6 +90,15 @@ struct CameraScreen: View {
                     Task { await model.focus(x: 0.5, y: 0.5) }
                 }
             }
+            #if DEBUG && targetEnvironment(simulator)
+            if SimulatorCaptureFixture.isEnabled {
+                Image(uiImage: SimulatorCaptureFixture.image)
+                    .resizable()
+                    .scaledToFill()
+                    .clipped()
+                    .accessibilityLabel("Simulated color target, not a camera feed")
+            }
+            #endif
             if model.phase.isCapturing { ProgressView().tint(PocketTheme.paper) }
         case .booting, .processing:
             ProgressView(model.phase == .booting ? "Opening camera" : "Keeping your original")
@@ -104,9 +120,14 @@ struct CameraScreen: View {
             CameraNotice(title: "Keep this photo safe", message: "Your photo is still in memory. Keep POCKETROLL open, make space if needed, then retry. \(message)", actionTitle: "Retry save") {
                 Task { await model.retrySave() }
             }
-        case .revealed(let photo):
-            CapturedPhotoView(photo: photo)
+        case .ejecting(let photo), .revealed(let photo):
+            PhotoEjectionScene(photo: photo, isEjecting: isEjecting) { model.finishEjection(for: $0) }
         }
+    }
+
+    private var isEjecting: Bool {
+        if case .ejecting = model.phase { return true }
+        return false
     }
 
     @ViewBuilder private func permissionNotice(_ permission: CameraAuthorization) -> some View {
