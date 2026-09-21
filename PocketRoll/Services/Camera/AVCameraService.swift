@@ -40,7 +40,7 @@ actor AVCameraService: CameraOperating {
         wantsToRun = true
         // This synchronous actor-isolated operation never runs on the UI actor.
         if !session.isRunning { session.startRunning() }
-        guard session.isRunning else { throw CameraServiceError.notReady }
+        guard session.isRunning, !session.isInterrupted else { throw CameraServiceError.notReady }
         return CameraConnection(
             previewSource: CameraPreviewSource(session: session, device: device),
             maximumZoom: min(Double(device.maxAvailableVideoZoomFactor), 3),

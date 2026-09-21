@@ -59,7 +59,7 @@ final class CameraController {
             flashModes = connection.flashModes
             if !flashModes.contains(flash) { flash = .off }
             zoomFactor = try await hardware.zoom(to: zoomFactor)
-            guard isActive, lifecycleID == request else { return }
+            guard isActive, lifecycleID == request, phase == .booting else { return }
             phase = .ready
         } catch {
             if isActive, lifecycleID == request { phase = .error(error.localizedDescription) }
@@ -100,7 +100,9 @@ final class CameraController {
     func setZoom(_ value: Double) async {
         guard phase == .ready else { return }
         do { zoomFactor = try await hardware.zoom(to: value) }
-        catch { phase = .error(error.localizedDescription) }
+        catch {
+            if phase == .ready { phase = .error(error.localizedDescription) }
+        }
     }
 
     func focus(x: Double, y: Double) async {

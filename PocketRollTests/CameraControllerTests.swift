@@ -77,26 +77,64 @@ final class CameraControllerTests: XCTestCase {
         XCTAssertEqual(stops, 1)
         XCTAssertEqual(captures, 0)
     }
+
+    func testInterruptionDuringStartupIsNotOverwrittenByLateStartupResult() async {
+        let hardware = TestCamera(pauseStart: true)
+        let controller = CameraController(hardware: hardware, originals: TestOriginalStore())
+        let activation = Task { await controller.setActive(true) }
+        await hardware.waitUntilStarting()
+        await hardware.interrupt()
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(5))
+        while controller.phase != .interrupted, clock.now < deadline { await Task.yield() }
+        XCTAssertEqual(controller.phase, .interrupted)
+        await hardware.finishStarting()
+        await activation.value
+        XCTAssertEqual(controller.phase, .interrupted)
+        XCTAssertFalse(controller.phase.allowsCapture)
+    }
 }
 
 private actor TestCamera: CameraOperating {
-    nonisolated let events = AsyncStream<CameraEvent> { _ in }
+    nonisolated let events: AsyncStream<CameraEvent>
+    private let eventContinuation: AsyncStream<CameraEvent>.Continuation
     private var permission: CameraAuthorization
+    private let pauseStart: Bool
+    private var startWaiter: CheckedContinuation<Void, Never>?
+    private var startingWaiter: CheckedContinuation<Void, Never>?
     private(set) var startCount = 0
     private(set) var stopCount = 0
     private(set) var captureCount = 0
     private(set) var permissionRequests = 0
 
-    init(permission: CameraAuthorization = .authorized) { self.permission = permission }
+    init(permission: CameraAuthorization = .authorized, pauseStart: Bool = false) {
+        self.permission = permission
+        self.pauseStart = pauseStart
+        let stream = AsyncStream<CameraEvent>.makeStream()
+        events = stream.stream
+        eventContinuation = stream.continuation
+    }
     func authorization() -> CameraAuthorization { permission }
     func requestAuthorization() -> Bool {
         permissionRequests += 1
         permission = .authorized
         return true
     }
-    func start() -> CameraConnection {
+    func start() async -> CameraConnection {
         startCount += 1
+        startingWaiter?.resume()
+        startingWaiter = nil
+        if pauseStart { await withCheckedContinuation { startWaiter = $0 } }
         return CameraConnection(previewSource: nil, maximumZoom: 3, flashModes: [.off])
+    }
+    func waitUntilStarting() async {
+        if startCount > 0 { return }
+        await withCheckedContinuation { startingWaiter = $0 }
+    }
+    func interrupt() { eventContinuation.yield(.interrupted) }
+    func finishStarting() {
+        startWaiter?.resume()
+        startWaiter = nil
     }
     func stop() { stopCount += 1 }
     func capture(flash: FlashSetting, rotation: Double) -> Data {
