@@ -66,13 +66,14 @@ actor AVCameraService: CameraOperating {
             connection.videoRotationAngle = rotation
         }
 
+        let captureID = settings.uniqueID
         defer {
-            delegates[settings.uniqueID] = nil
+            delegates[captureID] = nil
             if !wantsToRun, session.isRunning { session.stopRunning() }
         }
         return try await withCheckedThrowingContinuation { continuation in
             let delegate = PhotoCaptureDelegate(continuation: continuation)
-            delegates[settings.uniqueID] = delegate
+            delegates[captureID] = delegate
             output.capturePhoto(with: settings, delegate: delegate)
         }
     }

@@ -8,7 +8,7 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 2 SCOPE | AVFoundation actor, preview/rotation bridge, permission UI, capture, focus, zoom, flash, lifecycle, immutable original storage and unit tests reviewed |
 | WINDOWS CHECKS | PASS | Repository checks, YAML/source/target wiring and camera permission text passed static checks; no TODO/force-unwrap/cast workarounds found |
-| MACOS CI | PENDING FOR PHASE 2 | Phase 1 passed; new camera code not yet compiled |
+| MACOS CI | FIX PUSH PENDING | [Run 35591341806](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35591341806) rejected capture-settings access across a continuation boundary. Cleanup now retains only the Sendable capture ID; revalidation required |
 | SIMULATOR QA | PENDING FOR PHASE 2 | Permission/unavailable UI and new unit-test target need macOS execution |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
