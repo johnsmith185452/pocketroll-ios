@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 0 — Foundation
+## Current phase: 1 — Design system and camera shell
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 0 SCOPE | Minimal SwiftUI app, XcodeGen specification, launch test, CI and documentation authored and reviewed |
-| WINDOWS CHECKS | PASS | Repository checks, four simulator-selector tests, YAML/source/scheme validation, privacy plist parsing and CI Bash syntax passed |
-| MACOS CI | PASS | [Run 35587431914](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35587431914), commit `c05b3c078ebf89502e1b744605a330960f50fd86`: unsigned build and tests succeeded |
-| SIMULATOR QA | AUTOMATED LAUNCH PASS; VISUAL PENDING | 1 UI test, 0 failures; human visual review not yet performed |
+| CODE COMPLETE | YES — PHASE 1 SCOPE | Graphite/paper tokens, monospace HUD, viewfinder housing, shutter primitive, adaptive scrollable shell reviewed |
+| WINDOWS CHECKS | PASS | Repository checks, workflow YAML parse and Bash syntax passed |
+| MACOS CI | PENDING FOR PHASE 1 | Phase 0 passed; current code has not been pushed/tested |
+| SIMULATOR QA | PENDING FOR PHASE 1 | Launch and accessibility-text tests plus exported screenshots added |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,11 @@ Updated: 2026-09-21
 
 ## Next work
 
-Phase 0 machine gates passed. Proceed to Phase 1: design system, camera shell and HUD primitives. Add exported simulator screenshots for visual review from Windows.
+Review Phase 1, run portable checks, commit/push and inspect macOS CI/screenshots. Camera and secondary buttons remain explicitly disabled until their features are implemented. Start Phase 2 only after machine gates pass.
+
+## Passed phase evidence
+
+- Phase 0: [run 35587431914](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35587431914), commit `c05b3c078ebf89502e1b744605a330960f50fd86`: unsigned build and 1 simulator UI test passed; four portable simulator-selector tests passed.
 
 ## Manual QA still required
 

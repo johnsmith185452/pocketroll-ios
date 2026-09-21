@@ -89,6 +89,16 @@ jobs:
             -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/tests.log
 
+      - name: Export simulator test screenshots
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -d artifacts/Tests.xcresult ]]; then
+            xcrun xcresulttool export attachments \
+              --path artifacts/Tests.xcresult \
+              --output-path artifacts/screenshots 2>&1 | tee artifacts/screenshots.log
+          fi
+
       - name: Preserve build logs and test results
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

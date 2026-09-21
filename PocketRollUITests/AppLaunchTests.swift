@@ -9,9 +9,26 @@ final class AppLaunchTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["app.brand"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["app.foundationStatus"].exists)
         XCTAssertEqual(app.alerts.count, 0)
+        XCTAssertTrue(app.buttons["camera.shutter"].exists)
+        XCTAssertFalse(app.buttons["camera.shutter"].isEnabled)
 
         let screenshot = XCTAttachment(screenshot: app.screenshot())
-        screenshot.name = "Phase 0 launch"
+        screenshot.name = "Pocket 01 camera shell"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    @MainActor
+    func testCameraControlsRemainReachableWithAccessibilityText() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["app.brand"].waitForExistence(timeout: 10))
+        app.scrollViews["camera.scroll"].swipeUp()
+        XCTAssertTrue(app.buttons["camera.shutter"].exists)
+        XCTAssertTrue(app.frame.contains(app.buttons["camera.shutter"].frame))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Accessibility text camera shell"
         screenshot.lifetime = .keepAlways
         add(screenshot)
     }
