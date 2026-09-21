@@ -6,7 +6,7 @@ Native SwiftUI application for iOS 18 and later, developed from Windows and buil
 
 ## Current state
 
-Phases 0–1 have passed macOS builds and simulator UI tests. The camera shell also has a limited screenshot review at normal and accessibility text sizes. This is not yet a working camera application. See [project status](docs/PROJECT_STATUS.md) for evidence and remaining work.
+Phases 0–2 passed macOS builds, nine unit tests and two simulator UI tests. Camera permissions, preview/capture architecture, focus/zoom/flash, lifecycle and original-file storage are implemented. Camera hardware is unverified, and development/films/Rolls/export remain planned. See [project status](docs/PROJECT_STATUS.md) for evidence and remaining work.
 
 ## Working from Windows
 
