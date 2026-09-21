@@ -8,8 +8,8 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 1 SCOPE | Graphite/paper tokens, monospace HUD, viewfinder housing, shutter primitive, adaptive scrollable shell reviewed |
 | WINDOWS CHECKS | PASS | Repository checks, workflow YAML parse and Bash syntax passed |
-| MACOS CI | PASS BEFORE HEADER FIX; RECHECK PENDING | [Run 35588971348](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35588971348), commit `3950a96`, built and passed 2 UI tests |
-| SIMULATOR QA | HEADER FIX IN REVIEW | Screenshot confirms status-bar clipping fixed. Largest-text header now stacks vertically; only decorative engraving is capped and hidden from VoiceOver. Updated screenshots pending |
+| MACOS CI | PASS | [Run 35589592568](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35589592568), commit `d20bdb8e133a6c250aefb401a0493da69041d638`, built and passed 2 UI tests |
+| SIMULATOR QA | PASS — LIMITED MATRIX | Codex inspected normal and largest-text screenshots on iPhone 17e simulator; header wrapping and safe-area scroll issues resolved. Broader device/VoiceOver matrix pending |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,11 +23,12 @@ Updated: 2026-09-21
 
 ## Next work
 
-Review Phase 1, run portable checks, commit/push and inspect macOS CI/screenshots. Camera and secondary buttons remain explicitly disabled until their features are implemented. Start Phase 2 only after machine gates pass.
+Phase 1 machine gates and limited screenshot review passed. Proceed to Phase 2 camera implementation. Physical camera, controls and remaining product features are not yet implemented.
 
 ## Passed phase evidence
 
 - Phase 0: [run 35587431914](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35587431914), commit `c05b3c078ebf89502e1b744605a330960f50fd86`: unsigned build and 1 simulator UI test passed; four portable simulator-selector tests passed.
+- Phase 1: [run 35589592568](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35589592568), commit `d20bdb8e133a6c250aefb401a0493da69041d638`: unsigned build, 2 UI tests, screenshot export and Codex screenshot review passed. macOS 26.6.2, Xcode 26.6, Swift 6.3.3, XcodeGen 2.46.0.
 
 ## Manual QA still required
 
