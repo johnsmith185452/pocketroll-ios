@@ -8,10 +8,10 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 0 SCOPE | Minimal SwiftUI app, XcodeGen specification, launch test, CI and documentation authored and reviewed |
 | WINDOWS CHECKS | PASS | Repository checks, four simulator-selector tests, YAML/source/scheme validation, privacy plist parsing and CI Bash syntax passed |
-| MACOS CI | PENDING | First push/run not yet completed |
-| SIMULATOR QA | PENDING | Launch test and visual review have not run |
+| MACOS CI | PASS | [Run 35587431914](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35587431914), commit `c05b3c078ebf89502e1b744605a330960f50fd86`: unsigned build and tests succeeded |
+| SIMULATOR QA | AUTOMATED LAUNCH PASS; VISUAL PENDING | 1 UI test, 0 failures; human visual review not yet performed |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
-| BLOCKERS | NONE CURRENTLY | GitHub browser authentication completed; CI availability not yet verified |
+| BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
 ## Completed setup
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Commit/push the reviewed foundation, inspect the actual macOS build and simulator launch result, repair failures, and record its SHA/run URL here. Only then start Phase 1.
+Phase 0 machine gates passed. Proceed to Phase 1: design system, camera shell and HUD primitives. Add exported simulator screenshots for visual review from Windows.
 
 ## Manual QA still required
 
