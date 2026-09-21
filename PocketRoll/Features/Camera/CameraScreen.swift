@@ -41,6 +41,10 @@ struct CameraScreen: View {
                                     Task { await model.nextPhoto() }
                                 }
                                 .accessibilityIdentifier("photo.next")
+                            } else if case .saveFailed = model.phase {
+                                Text("Retry when you’re ready.")
+                                    .font(.footnote)
+                                    .foregroundStyle(PocketTheme.secondary)
                             } else {
                                 ProgressView().tint(PocketTheme.paper)
                             }
