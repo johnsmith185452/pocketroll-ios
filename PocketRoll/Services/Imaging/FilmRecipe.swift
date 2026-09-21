@@ -28,23 +28,23 @@ enum FilmRecipe {
         curve.inputImage = try output(color.outputImage)
         switch stock {
         case .p400:
-            curve.point0 = CIVector(x: 0, y: 0.015)
-            curve.point1 = CIVector(x: 0.25, y: 0.235)
-            curve.point2 = CIVector(x: 0.5, y: 0.515)
-            curve.point3 = CIVector(x: 0.75, y: 0.79)
-            curve.point4 = CIVector(x: 1, y: 0.965)
+            curve.point0 = CGPoint(x: 0, y: 0.015)
+            curve.point1 = CGPoint(x: 0.25, y: 0.235)
+            curve.point2 = CGPoint(x: 0.5, y: 0.515)
+            curve.point3 = CGPoint(x: 0.75, y: 0.79)
+            curve.point4 = CGPoint(x: 1, y: 0.965)
         case .milk:
-            curve.point0 = CIVector(x: 0, y: 0.055)
-            curve.point1 = CIVector(x: 0.25, y: 0.285)
-            curve.point2 = CIVector(x: 0.5, y: 0.54)
-            curve.point3 = CIVector(x: 0.75, y: 0.78)
-            curve.point4 = CIVector(x: 1, y: 0.95)
+            curve.point0 = CGPoint(x: 0, y: 0.055)
+            curve.point1 = CGPoint(x: 0.25, y: 0.285)
+            curve.point2 = CGPoint(x: 0.5, y: 0.54)
+            curve.point3 = CGPoint(x: 0.75, y: 0.78)
+            curve.point4 = CGPoint(x: 1, y: 0.95)
         case .mono:
-            curve.point0 = CIVector(x: 0, y: 0.008)
-            curve.point1 = CIVector(x: 0.25, y: 0.205)
-            curve.point2 = CIVector(x: 0.5, y: 0.51)
-            curve.point3 = CIVector(x: 0.75, y: 0.80)
-            curve.point4 = CIVector(x: 1, y: 0.975)
+            curve.point0 = CGPoint(x: 0, y: 0.008)
+            curve.point1 = CGPoint(x: 0.25, y: 0.205)
+            curve.point2 = CGPoint(x: 0.5, y: 0.51)
+            curve.point3 = CGPoint(x: 0.75, y: 0.80)
+            curve.point4 = CGPoint(x: 1, y: 0.975)
         }
 
         let warmth = CIFilter.colorMatrix()
