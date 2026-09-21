@@ -54,7 +54,7 @@ actor AVCameraService: CameraOperating {
         if delegates.isEmpty, session.isRunning { session.stopRunning() }
     }
 
-    func capture(flash: FlashSetting, rotation: Double) async throws -> Data {
+    func capture(request: CaptureRequest, flash: FlashSetting, rotation: Double) async throws -> Data {
         guard wantsToRun, session.isRunning, !session.isInterrupted else { throw CameraServiceError.notReady }
         guard delegates.isEmpty else { throw CameraServiceError.busy }
         guard output.supportedFlashModes.contains(flash.avMode) else { throw CameraServiceError.unsupportedFlash }
@@ -67,12 +67,15 @@ actor AVCameraService: CameraOperating {
         }
 
         let captureID = settings.uniqueID
+        let events = eventContinuation
         defer {
             delegates[captureID] = nil
             if !wantsToRun, session.isRunning { session.stopRunning() }
         }
         return try await withCheckedThrowingContinuation { continuation in
-            let delegate = PhotoCaptureDelegate(continuation: continuation)
+            let delegate = PhotoCaptureDelegate(continuation: continuation) {
+                events.yield(.shutter(request.id))
+            }
             delegates[captureID] = delegate
             output.capturePhoto(with: settings, delegate: delegate)
         }

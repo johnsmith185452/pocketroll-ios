@@ -1,10 +1,20 @@
 import Foundation
 import Observation
+import OSLog
 
 @MainActor
 @Observable
 final class CameraController {
-    private(set) var phase: CameraPhase = .booting
+    private var stateMachine = CameraStateMachine()
+    private(set) var shutterSequence = 0
+    private(set) var phase: CameraPhase {
+        get { stateMachine.phase }
+        set {
+            if !stateMachine.transition(to: newValue) {
+                logger.error("Rejected camera transition to \(newValue.statusLabel, privacy: .public).")
+            }
+        }
+    }
     private(set) var previewSource: CameraPreviewSource?
     private(set) var maximumZoom = 1.0
     private(set) var zoomFactor = 1.0
@@ -17,10 +27,14 @@ final class CameraController {
     @ObservationIgnored private var eventTask: Task<Void, Never>?
     @ObservationIgnored private var lifecycleID = UUID()
     @ObservationIgnored private var isActive = false
+    @ObservationIgnored private let feedback: any CaptureFeedbackProviding
+    @ObservationIgnored private var lastFeedbackCaptureID: UUID?
+    @ObservationIgnored private let logger = Logger(subsystem: "com.endriartono.pocketroll", category: "CameraState")
 
-    init(hardware: any CameraOperating = AVCameraService(), originals: any OriginalPhotoStoring = OriginalPhotoStore()) {
+    init(hardware: any CameraOperating = AVCameraService(), originals: any OriginalPhotoStoring = OriginalPhotoStore(), feedback: (any CaptureFeedbackProviding)? = nil) {
         self.hardware = hardware
         self.originals = originals
+        self.feedback = feedback ?? CaptureFeedbackService()
     }
 
     deinit { eventTask?.cancel() }
@@ -32,6 +46,7 @@ final class CameraController {
             observeEvents()
             await openCamera()
         } else {
+            feedback.suspend()
             if !phase.ownsPhoto { phase = .suspended }
             await hardware.stop()
         }
@@ -61,6 +76,7 @@ final class CameraController {
             zoomFactor = try await hardware.zoom(to: zoomFactor)
             guard isActive, lifecycleID == request, phase == .booting else { return }
             phase = .ready
+            feedback.prepare()
         } catch {
             if isActive, lifecycleID == request { phase = .error(error.localizedDescription) }
         }
@@ -74,10 +90,12 @@ final class CameraController {
 
     func capture() async {
         guard isActive, phase.allowsCapture else { return }
-        phase = .capturing
+        let request = CaptureRequest()
+        phase = .capturing(request)
         do {
-            let data = try await hardware.capture(flash: flash, rotation: captureRotation)
-            let pending = PendingCapture(data: data)
+            let data = try await hardware.capture(request: request, flash: flash, rotation: captureRotation)
+            guard !data.isEmpty else { throw CameraServiceError.emptyCapture }
+            let pending = PendingCapture(data: data, id: request.id, createdAt: request.createdAt)
             phase = .processing(pending)
             await preserve(pending)
         } catch {
@@ -139,8 +157,17 @@ final class CameraController {
     }
 
     private func receive(_ event: CameraEvent) {
-        guard isActive, !phase.ownsPhoto else { return }
+        guard isActive else { return }
+        if case .shutter(let id) = event {
+            guard phase.activeCaptureID == id, lastFeedbackCaptureID != id else { return }
+            lastFeedbackCaptureID = id
+            shutterSequence += 1
+            feedback.shutter()
+            return
+        }
+        guard !phase.ownsPhoto else { return }
         switch event {
+        case .shutter: break
         case .interrupted: phase = .interrupted
         case .recovered:
             switch phase {

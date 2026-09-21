@@ -17,6 +17,7 @@ struct CameraScreen: View {
                     }
                     .frame(height: expandsNotice ? nil : previewHeight(in: geometry.size))
                     .frame(minHeight: previewHeight(in: geometry.size))
+                    .overlay { ShutterPulse(sequence: model.shutterSequence) }
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel("Viewfinder")
 
@@ -82,7 +83,7 @@ struct CameraScreen: View {
                     Task { await model.focus(x: 0.5, y: 0.5) }
                 }
             }
-            if model.phase == .capturing { ProgressView().tint(PocketTheme.paper) }
+            if model.phase.isCapturing { ProgressView().tint(PocketTheme.paper) }
         case .booting, .processing:
             ProgressView(model.phase == .booting ? "Opening camera" : "Keeping your original")
                 .tint(PocketTheme.paper)

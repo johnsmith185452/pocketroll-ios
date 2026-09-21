@@ -5,7 +5,7 @@ enum CameraPhase: Equatable {
     case permissionRequired(CameraAuthorization)
     case ready
     case focusing
-    case capturing
+    case capturing(CaptureRequest)
     case processing(PendingCapture)
     case revealed(CapturedPhoto)
     case suspended
@@ -14,6 +14,19 @@ enum CameraPhase: Equatable {
     case saveFailed(PendingCapture, String)
 
     var allowsCapture: Bool { self == .ready }
+
+    var isCapturing: Bool {
+        if case .capturing = self { return true }
+        return false
+    }
+
+    var activeCaptureID: UUID? {
+        switch self {
+        case .capturing(let request): request.id
+        case .processing(let capture): capture.id
+        default: nil
+        }
+    }
 
     var ownsPhoto: Bool {
         switch self {

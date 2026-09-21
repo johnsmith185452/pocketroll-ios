@@ -1,5 +1,10 @@
 import Foundation
 
+struct CaptureRequest: Equatable, Sendable {
+    let id = UUID()
+    let createdAt = Date()
+}
+
 struct CapturedPhoto: Identifiable, Equatable, Sendable {
     let id: UUID
     let createdAt: Date

@@ -6,12 +6,14 @@ import XCTest
 final class CameraControllerTests: XCTestCase {
     func testDeniedPermissionNeverStartsHardware() async {
         let hardware = TestCamera(permission: .denied)
-        let controller = CameraController(hardware: hardware, originals: TestOriginalStore())
+        let feedback = RecordingFeedback()
+        let controller = CameraController(hardware: hardware, originals: TestOriginalStore(), feedback: feedback)
         await controller.setActive(true)
         XCTAssertEqual(controller.phase, .permissionRequired(.denied))
         let starts = await hardware.startCount
         XCTAssertEqual(starts, 0)
         XCTAssertFalse(controller.phase.allowsCapture)
+        XCTAssertEqual(feedback.prepareCount, 0)
     }
 
     func testUndeterminedPermissionWaitsForExplicitRequest() async {
@@ -67,7 +69,8 @@ final class CameraControllerTests: XCTestCase {
 
     func testBackgroundStopsCameraAndDoesNotAllowCapture() async {
         let hardware = TestCamera()
-        let controller = CameraController(hardware: hardware, originals: TestOriginalStore())
+        let feedback = RecordingFeedback()
+        let controller = CameraController(hardware: hardware, originals: TestOriginalStore(), feedback: feedback)
         await controller.setActive(true)
         await controller.setActive(false)
         await controller.capture()
@@ -76,6 +79,8 @@ final class CameraControllerTests: XCTestCase {
         let captures = await hardware.captureCount
         XCTAssertEqual(stops, 1)
         XCTAssertEqual(captures, 0)
+        XCTAssertEqual(feedback.prepareCount, 1)
+        XCTAssertEqual(feedback.suspendCount, 1)
     }
 
     func testInterruptionDuringStartupIsNotOverwrittenByLateStartupResult() async {
@@ -93,6 +98,15 @@ final class CameraControllerTests: XCTestCase {
         XCTAssertEqual(controller.phase, .interrupted)
         XCTAssertFalse(controller.phase.allowsCapture)
     }
+}
+
+@MainActor
+private final class RecordingFeedback: CaptureFeedbackProviding {
+    private(set) var prepareCount = 0
+    private(set) var suspendCount = 0
+    func prepare() { prepareCount += 1 }
+    func shutter() {}
+    func suspend() { suspendCount += 1 }
 }
 
 private actor TestCamera: CameraOperating {
@@ -137,7 +151,7 @@ private actor TestCamera: CameraOperating {
         startWaiter = nil
     }
     func stop() { stopCount += 1 }
-    func capture(flash: FlashSetting, rotation: Double) -> Data {
+    func capture(request: CaptureRequest, flash: FlashSetting, rotation: Double) -> Data {
         captureCount += 1
         return Data([1, 2, 3])
     }

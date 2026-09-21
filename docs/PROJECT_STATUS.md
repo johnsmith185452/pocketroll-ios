@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 2 — Camera architecture
+## Current phase: 3 — Mechanical feedback and capture transitions
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 2 SCOPE | AVFoundation actor, preview/rotation bridge, permission UI, capture, focus, zoom, flash, lifecycle, immutable original storage and unit tests reviewed |
-| WINDOWS CHECKS | PASS | Repository checks, YAML/source/target wiring and camera permission text passed static checks; no TODO/force-unwrap/cast workarounds found |
-| MACOS CI | PASS | [Run 35591875477](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35591875477), commit `0826ebedbfbe2484038befdbe9f89d6f1475bcbd`: build, 9 unit tests and 2 UI tests passed |
-| SIMULATOR QA | PASS — LIMITED MATRIX | Permission notice reviewed at normal and largest text sizes on iPhone 17e; controls reachable, no automatic permission prompt. Hardware capture not exercised |
+| CODE COMPLETE | YES — PHASE 3 SCOPE | Capture IDs, transition validation, shutter event feedback, Core Haptics/fallback, generated sound and Reduce Motion shutter pulse reviewed |
+| WINDOWS CHECKS | PASS | Repository checks, generated WAV validation and Swift delimiter inspection passed; no forced casts/unwraps or TODO workarounds found |
+| MACOS CI | PENDING FOR PHASE 3 | Phase 2 passed; feedback/state code not yet compiled |
+| SIMULATOR QA | PENDING FOR PHASE 3 | New state/resource tests and existing UI tests require macOS CI; tactile/audio behavior requires device |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Phase 2 machine gates passed. Proceed to Phase 3: mechanical feedback, explicit transition validation, Core Haptics and original sound infrastructure. Real capture, lens/zoom/focus/flash/orientation, interruption recovery and performance remain physical-iPhone QA requirements.
+Review Phase 3, generate/validate the original sound asset, run portable checks, commit/push and inspect macOS CI. Then proceed to photo ejection in Phase 4. Custom sound remains off by default pending device tuning; haptics have a system fallback. Real tactile/audio quality remains unverified.
 
 ## Passed phase evidence
 

@@ -7,6 +7,7 @@ struct CameraConnection: Sendable {
 }
 
 enum CameraEvent: Sendable {
+    case shutter(UUID)
     case interrupted
     case recovered
     case failed(String)
@@ -19,7 +20,7 @@ protocol CameraOperating: Sendable {
     func requestAuthorization() async -> Bool
     func start() async throws -> CameraConnection
     func stop() async
-    func capture(flash: FlashSetting, rotation: Double) async throws -> Data
+    func capture(request: CaptureRequest, flash: FlashSetting, rotation: Double) async throws -> Data
     func zoom(to factor: Double) async throws -> Double
     func focus(x: Double, y: Double) async throws
 }

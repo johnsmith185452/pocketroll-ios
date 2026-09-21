@@ -6,9 +6,15 @@ final class PhotoCaptureDelegate: NSObject, AVCapturePhotoCaptureDelegate, @unch
     private let lock = NSLock()
     private var result: Result<Data, any Error>?
     private var continuation: CheckedContinuation<Data, any Error>?
+    private let shutter: @Sendable () -> Void
 
-    init(continuation: CheckedContinuation<Data, any Error>) {
+    init(continuation: CheckedContinuation<Data, any Error>, shutter: @escaping @Sendable () -> Void) {
         self.continuation = continuation
+        self.shutter = shutter
+    }
+
+    func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings) {
+        shutter()
     }
 
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
