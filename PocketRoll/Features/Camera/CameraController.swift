@@ -8,6 +8,7 @@ final class CameraController {
     private var stateMachine = CameraStateMachine()
     private(set) var shutterSequence = 0
     let development: DevelopmentController
+    private(set) var film: FilmStock = .p400
     private(set) var phase: CameraPhase {
         get { stateMachine.phase }
         set {
@@ -117,6 +118,11 @@ final class CameraController {
         guard case .revealed = phase else { return }
         phase = .suspended
         await openCamera()
+    }
+
+    func selectFilm(_ stock: FilmStock) {
+        guard case .revealed = phase else { return }
+        film = stock
     }
 
     func finishEjection(for id: UUID) {

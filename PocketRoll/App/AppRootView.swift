@@ -7,5 +7,8 @@ struct AppRootView: View {
                 .ignoresSafeArea()
             CameraScreen()
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+            Task { await FilmEngine.shared.clearCaches() }
+        }
     }
 }

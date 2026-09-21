@@ -3,12 +3,13 @@ import SwiftUI
 struct PhotoPaperView: View {
     let photo: CapturedPhoto
     let developmentProgress: Double
+    let stock: FilmStock
 
     private var progress: Double { developmentProgress.isFinite ? min(max(developmentProgress, 0), 1) : 0 }
 
     var body: some View {
         VStack(spacing: 0) {
-            CapturedPhotoView(photo: photo)
+            CapturedPhotoView(photo: photo, stock: stock)
                 .aspectRatio(3.0 / 4.0, contentMode: .fit)
                 .background(PocketTheme.housing)
                 .saturation(progress)
@@ -18,7 +19,7 @@ struct PhotoPaperView: View {
                 .overlay(PocketTheme.paper.opacity(0.45 * (1 - progress)))
                 .clipped()
                 .accessibilityHidden(progress < 1)
-            Text("POCKETROLL / 01")
+            Text("POCKETROLL / \(stock.rawValue)")
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
                 .tracking(2)
                 .foregroundStyle(PocketTheme.graphite)

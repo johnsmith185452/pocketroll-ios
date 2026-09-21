@@ -10,7 +10,7 @@ struct CameraScreen: View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: PocketTheme.Space.section) {
-                    CameraHUD()
+                    CameraHUD(stock: model.film)
                     #if DEBUG && targetEnvironment(simulator)
                     if SimulatorCaptureFixture.isEnabled {
                         TechnicalLabel("SIMULATOR TEST FRAME", color: PocketTheme.accent)
@@ -39,10 +39,13 @@ struct CameraScreen: View {
                             if case .developing = model.phase {
                                 DevelopmentControls(model: model.development)
                             } else if case .revealed = model.phase {
-                                InstrumentButton(title: "Next photo") {
-                                    Task { await model.nextPhoto() }
+                                VStack(spacing: 16) {
+                                    FilmPicker(selection: model.film, select: model.selectFilm)
+                                    InstrumentButton(title: "Next photo") {
+                                        Task { await model.nextPhoto() }
+                                    }
+                                    .accessibilityIdentifier("photo.next")
                                 }
-                                .accessibilityIdentifier("photo.next")
                             } else if case .saveFailed = model.phase {
                                 Text("Retry when you’re ready.")
                                     .font(.footnote)
@@ -135,7 +138,7 @@ struct CameraScreen: View {
                 Task { await model.retrySave() }
             }
         case .ejecting(let photo), .developing(let photo), .revealed(let photo):
-            PhotoEjectionScene(photo: photo, isEjecting: isEjecting, developmentProgress: developmentProgress) { model.finishEjection(for: $0) }
+            PhotoEjectionScene(photo: photo, isEjecting: isEjecting, developmentProgress: developmentProgress, stock: model.film) { model.finishEjection(for: $0) }
         }
     }
 
@@ -202,8 +205,13 @@ struct CameraScreen: View {
     }
 
     private func previewHeight(in size: CGSize) -> CGFloat {
-        // Preserve the preview's priority while letting larger text scroll naturally.
-        min(max(size.height - 270, 220), max(size.width - 56, 0) * 4 / 3)
+        // Make room for development/film controls once the original is safely stored.
+        let controlsHeight: CGFloat
+        switch model.phase {
+        case .ejecting, .developing, .revealed: controlsHeight = 390
+        default: controlsHeight = 270
+        }
+        return min(max(size.height - controlsHeight, 220), max(size.width - 56, 0) * 4 / 3)
     }
 
     private func secondaryControl(_ title: String, symbol: String) -> some View {

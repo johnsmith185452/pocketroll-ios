@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CameraHUD: View {
+    var stock: FilmStock = .p400
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -23,13 +24,13 @@ struct CameraHUD: View {
             }
 
             VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: 6) {
-                TechnicalLabel(dynamicTypeSize.isAccessibilitySize ? "FILM" : "COLOR NEGATIVE")
-                Text("P400")
+                TechnicalLabel(dynamicTypeSize.isAccessibilitySize ? "FILM" : stock.category)
+                Text(stock.rawValue)
                     .font(.system(.title3, design: .monospaced, weight: .medium))
                     .foregroundStyle(PocketTheme.accent)
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Film: P400 color negative")
+            .accessibilityLabel("Film: \(stock.rawValue), \(stock.category.lowercased())")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

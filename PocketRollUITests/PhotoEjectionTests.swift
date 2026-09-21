@@ -39,6 +39,16 @@ final class PhotoEjectionTests: XCTestCase {
             }
             XCTAssertTrue(app.otherElements["photo.print"].exists)
             XCTAssertTrue(app.frame.contains(next.frame), "Next photo should be visible without scrolling.")
+            if reduceMotion {
+                for stock in ["P400", "MILK", "MONO"] {
+                    app.buttons["film.\(stock)"].tap()
+                    XCTAssertTrue(app.images["photo.preview.\(stock)"].waitForExistence(timeout: 10))
+                    let film = XCTAttachment(screenshot: app.screenshot())
+                    film.name = "SIMULATED \(stock) film"
+                    film.lifetime = .keepAlways
+                    add(film)
+                }
+            }
             if exposure == 1 {
                 let attachment = XCTAttachment(screenshot: app.screenshot())
                 attachment.name = reduceMotion ? "SIMULATED print - Reduce Motion" : "SIMULATED print - ejection completed"

@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 5 — Print development
+## Current phase: 6 — Core Image films
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 5 SCOPE | Time/hold/optional motion feed one bounded model; explicit developing state; active-only sampling and timer; accessible boost and pause/resume |
-| WINDOWS CHECKS | PASS | Repository structure, whitespace and privacy XML checks passed; these do not compile Swift |
-| MACOS CI | PENDING | Phase 5 implementation awaits Apple build and tests |
-| SIMULATOR QA | PENDING — PHASE 5 | Phase 4 final screenshots reviewed; new tests cover automatic development and hold under Reduce Motion |
+| CODE COMPLETE | YES — PHASE 6 SCOPE | P400/MILK/MONO recipes, actor-owned reusable context, bounded preview cache, orientation normalization, separate versioned JPEG derivatives and film selection |
+| WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
+| MACOS CI | PENDING | Phase 6 implementation awaits Apple build and image tests |
+| SIMULATOR QA | PENDING — PHASE 6 | Phase 5 developing screenshot reviewed; film comparisons and revised print/control layout await CI |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Pass Phase 5 build/tests and inspect developing/revealed screenshots. Then implement the Core Image film engine. Physical motion thresholds, tactile quality and VoiceOver behavior remain pending device testing.
+Pass Phase 6 build/tests and inspect all three film screenshots. Then implement recoverable Rolls storage and SwiftData metadata. Reference-photo color quality, physical motion thresholds, tactile quality and VoiceOver behavior remain pending device testing.
 
 ## Passed phase evidence
 
@@ -32,6 +32,7 @@ Pass Phase 5 build/tests and inspect developing/revealed screenshots. Then imple
 - Phase 2: [run 35591875477](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35591875477), commit `0826ebedbfbe2484038befdbe9f89d6f1475bcbd`: unsigned build, 9 unit tests and 2 UI tests passed; permission-screen screenshots reviewed. Capture-settings isolation and a startup/interruption race were fixed before this gate passed.
 - Phase 3: [run 35593541614](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35593541614), commit `9b9c068fd478c1674d569acceb37a15bb0807f99`: unsigned build, 14 unit tests and 2 UI tests passed; the original WAV is bundled and decodable. Hardware feedback remains pending.
 - Phase 4: [run 35597060396](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35597060396), commit `4c4c925cb81cf0da308c1daec2716e0c9b0a4c01`: unsigned build, 14 unit tests and 4 UI tests passed, including three consecutive normal-motion captures. Normal/Reduce Motion final screenshots reviewed; next-photo action visible. An initial missed simulator tap did not recur on an unchanged repeat or the final run; its exact cause is unconfirmed.
+- Phase 5: [run 35598590758](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35598590758), commit `4cdacfd6fc2b9735ede52f1f5ce0fb86fd1c7524`: unsigned build, 24 unit tests and 4 UI tests passed. Developing-print screenshot reviewed; hold control and progress visible. Real sensor response and VoiceOver remain pending.
 
 ## Manual QA still required
 

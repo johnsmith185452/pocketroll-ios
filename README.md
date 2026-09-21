@@ -6,7 +6,7 @@ Native SwiftUI application for iOS 18 and later, developed from Windows and buil
 
 ## Current state
 
-The camera architecture, original-file storage, mechanical feedback, photo ejection and interactive development are implemented. Phases 0–4 passed macOS builds and automated tests; the Phase 5 gate is in progress. Camera and motion hardware are unverified, and films, Rolls and export remain planned. See [project status](docs/PROJECT_STATUS.md) for current evidence and remaining work.
+The camera architecture, original-file storage, mechanical feedback, photo ejection, interactive development and three Core Image films are implemented. Phases 0–5 passed macOS builds and automated tests; the Phase 6 gate is in progress. Hardware and real-photo film quality are unverified; Rolls and export UI remain planned. See [project status](docs/PROJECT_STATUS.md) for current evidence and remaining work.
 
 ## Working from Windows
 

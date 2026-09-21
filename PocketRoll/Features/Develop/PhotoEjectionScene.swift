@@ -4,6 +4,7 @@ struct PhotoEjectionScene: View {
     let photo: CapturedPhoto
     let isEjecting: Bool
     let developmentProgress: Double
+    let stock: FilmStock
     let finished: @MainActor (UUID) -> Void
     @PocketReduceMotion private var reduceMotion
     @State private var hasEjected = false
@@ -12,7 +13,7 @@ struct PhotoEjectionScene: View {
         GeometryReader { geometry in
             let width = max(80, min(geometry.size.width - 40, (geometry.size.height - 60) * 0.75))
             ZStack(alignment: .bottom) {
-                PhotoPaperView(photo: photo, developmentProgress: developmentProgress)
+                PhotoPaperView(photo: photo, developmentProgress: developmentProgress, stock: stock)
                     .frame(width: width)
                     .rotationEffect(.degrees(hasEjected || reduceMotion ? -1 : 0))
                     .offset(y: hasEjected || reduceMotion ? 0 : geometry.size.height * 0.9)
