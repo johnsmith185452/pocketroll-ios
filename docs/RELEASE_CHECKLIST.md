@@ -1,6 +1,6 @@
 # Release checklist
 
-Release readiness: **FAIL — foundation phase, not ready for distribution.**
+Release readiness: **FAIL — active development, not ready for distribution.**
 
 During phases 13–14 freeze feature work. Each item must have PASS, FAIL or MANUAL ACTION REQUIRED with evidence for the release commit. A planned implementation is not a pass. Reassess current Apple requirements when release preparation begins.
 
@@ -10,14 +10,14 @@ During phases 13–14 freeze feature work. Each item must have PASS, FAIL or MAN
 | Version and build number | FAIL | Development 0.1.0 (1); select release version and unique upload build |
 | Signing team/certificates/profiles | MANUAL ACTION REQUIRED | Apple Developer access and secure CI configuration |
 | Entitlements and capabilities | FAIL | Final audit after feature implementation; no unnecessary capabilities |
-| Camera usage description and flow | FAIL | Feature not implemented; permission text required before access |
+| Camera usage description and flow | FAIL | Usage text and contextual permission handling implemented and tested with substitutes; physical authorization/capture QA pending |
 | Photos usage description and flow | FAIL | Feature not implemented; prefer add-only access |
 | Privacy manifest and required-reason APIs | FAIL | Initial no-data manifest only; audit actual release APIs/data flows |
 | Privacy policy and store data disclosures | MANUAL ACTION REQUIRED | Owner contact/support/privacy URLs and final disclosures |
 | StoreKit | FAIL | Deferred until core stable; omit monetization from release if gate unmet |
 | Icons and launch experience | FAIL | Final original app icons and launch review pending |
 | Debug code and release logging | FAIL | Audit release build for test paths, sensitive logs and placeholders |
-| Unit/UI tests and current macOS CI | FAIL | First build pending; full implemented-feature suite required later |
+| Unit/UI tests and current macOS CI | FAIL | Phases 0–3 passed CI; final release-commit suite still required |
 | Known bugs | FAIL | Review `KNOWN_ISSUES.md`; close release blockers |
 | Accessibility and device QA | FAIL | Complete manual matrix on supported devices |
 | Performance and thermal behavior | FAIL | Measured real-device evidence required |

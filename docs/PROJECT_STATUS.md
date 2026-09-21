@@ -8,8 +8,8 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 4 SCOPE | Adaptive paper ejection, identity-checked completion, undeveloped tones and Reduce Motion path; explicitly labeled simulator-only fixture |
 | WINDOWS CHECKS | PASS | Repository checks and four portable simulator-selector tests passed; these do not compile Swift |
-| MACOS CI | PENDING | Phase 4 implementation has not yet run on macOS |
-| SIMULATOR QA | PENDING | New capture/ejection UI tests and screenshots await execution |
+| MACOS CI | PENDING — FINAL LAYOUT | [Run 35595345948 attempt 2](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35595345948/attempts/2) passed build, 14 unit tests and 4 UI tests on unchanged `c0b346b`. Final action-layout fix and repeated-capture checks need a new run |
+| SIMULATOR QA | IN REVIEW | Print sizing reviewed. Next-photo action now replaces the shutter row to remain visible. Initial normal-motion test missed a tap under slow simulator queries; unchanged repeat passed, so root cause is unconfirmed. Repeated captures added to retain coverage |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 

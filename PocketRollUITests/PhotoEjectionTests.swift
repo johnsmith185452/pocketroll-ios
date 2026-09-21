@@ -18,18 +18,27 @@ final class PhotoEjectionTests: XCTestCase {
         if reduceMotion { app.launchArguments.append("--ui-test-reduce-motion") }
         app.launch()
         XCTAssertTrue(app.staticTexts["camera.fixtureLabel"].waitForExistence(timeout: 10))
-        let shutter = app.buttons["camera.shutter"]
-        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: shutter)
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
-        shutter.tap()
-        XCTAssertTrue(app.buttons["photo.next"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.otherElements["photo.print"].exists)
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = reduceMotion ? "SIMULATED print - Reduce Motion" : "SIMULATED print - ejection completed"
-        attachment.lifetime = .keepAlways
-        add(attachment)
-        app.buttons["photo.next"].tap()
-        let readyAgain = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: shutter)
-        XCTAssertEqual(XCTWaiter.wait(for: [readyAgain], timeout: 10), .completed)
+        for exposure in 1...(reduceMotion ? 1 : 3) {
+            let shutter = app.buttons["camera.shutter"]
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: shutter)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
+            shutter.tap()
+            let next = app.buttons["photo.next"]
+            guard next.waitForExistence(timeout: 15) else {
+                XCTFail("Capture \(exposure) did not reach the next-photo action.\n\(app.debugDescription)")
+                return
+            }
+            XCTAssertTrue(app.otherElements["photo.print"].exists)
+            XCTAssertTrue(app.frame.contains(next.frame), "Next photo should be visible without scrolling.")
+            if exposure == 1 {
+                let attachment = XCTAttachment(screenshot: app.screenshot())
+                attachment.name = reduceMotion ? "SIMULATED print - Reduce Motion" : "SIMULATED print - ejection completed"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+            next.tap()
+            let readyAgain = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: shutter)
+            XCTAssertEqual(XCTWaiter.wait(for: [readyAgain], timeout: 10), .completed)
+        }
     }
 }

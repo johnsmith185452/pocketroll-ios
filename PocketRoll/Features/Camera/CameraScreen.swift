@@ -30,24 +30,32 @@ struct CameraScreen: View {
                     HStack {
                         TechnicalLabel(model.phase.statusLabel)
                         Spacer()
-                        zoomControl
+                        if !model.phase.ownsPhoto { zoomControl }
                     }
+                    .frame(minHeight: 44)
 
-                    HStack(spacing: 32) {
-                        secondaryControl("Rolls", symbol: "rectangle.stack")
-                        Spacer(minLength: 0)
-                        ShutterButton(isEnabled: model.phase.allowsCapture) {
-                            Task { await model.capture() }
+                    if model.phase.ownsPhoto {
+                        Group {
+                            if case .revealed = model.phase {
+                                InstrumentButton(title: "Next photo") {
+                                    Task { await model.nextPhoto() }
+                                }
+                                .accessibilityIdentifier("photo.next")
+                            } else {
+                                ProgressView().tint(PocketTheme.paper)
+                            }
                         }
-                        Spacer(minLength: 0)
-                        flashControl
-                    }
-
-                    if case .revealed = model.phase {
-                        InstrumentButton(title: "Next photo") {
-                            Task { await model.nextPhoto() }
+                        .frame(minHeight: 82)
+                    } else {
+                        HStack(spacing: 32) {
+                            secondaryControl("Rolls", symbol: "rectangle.stack")
+                            Spacer(minLength: 0)
+                            ShutterButton(isEnabled: model.phase.allowsCapture) {
+                                Task { await model.capture() }
+                            }
+                            Spacer(minLength: 0)
+                            flashControl
                         }
-                        .accessibilityIdentifier("photo.next")
                     }
 
                     Rectangle()
