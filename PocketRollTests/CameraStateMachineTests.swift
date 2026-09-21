@@ -45,7 +45,11 @@ final class CameraStateMachineTests: XCTestCase {
         XCTAssertTrue(machine.transition(to: .ejecting(photo)))
         XCTAssertFalse(machine.transition(to: .suspended))
         let unrelated = CapturedPhoto(id: UUID(), createdAt: request.createdAt, originalURL: photo.originalURL)
+        XCTAssertFalse(machine.transition(to: .developing(unrelated)))
         XCTAssertFalse(machine.transition(to: .revealed(unrelated)))
+        XCTAssertFalse(machine.transition(to: .revealed(photo)))
+        XCTAssertTrue(machine.transition(to: .developing(photo)))
+        XCTAssertFalse(machine.transition(to: .suspended))
         XCTAssertTrue(machine.transition(to: .revealed(photo)))
         XCTAssertTrue(machine.transition(to: .suspended))
     }

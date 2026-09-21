@@ -7,6 +7,7 @@ import OSLog
 final class CameraController {
     private var stateMachine = CameraStateMachine()
     private(set) var shutterSequence = 0
+    let development: DevelopmentController
     private(set) var phase: CameraPhase {
         get { stateMachine.phase }
         set {
@@ -31,10 +32,11 @@ final class CameraController {
     @ObservationIgnored private var lastFeedbackCaptureID: UUID?
     @ObservationIgnored private let logger = Logger(subsystem: "com.endriartono.pocketroll", category: "CameraState")
 
-    init(hardware: any CameraOperating = AVCameraService(), originals: any OriginalPhotoStoring = OriginalPhotoStore(), feedback: (any CaptureFeedbackProviding)? = nil) {
+    init(hardware: any CameraOperating = AVCameraService(), originals: any OriginalPhotoStoring = OriginalPhotoStore(), feedback: (any CaptureFeedbackProviding)? = nil, development: DevelopmentController? = nil) {
         self.hardware = hardware
         self.originals = originals
         self.feedback = feedback ?? CaptureFeedbackService()
+        self.development = development ?? DevelopmentController()
     }
 
     deinit { eventTask?.cancel() }
@@ -44,8 +46,10 @@ final class CameraController {
         lifecycleID = UUID()
         if active {
             observeEvents()
+            if case .developing = phase { development.resume() }
             await openCamera()
         } else {
+            development.pause()
             feedback.suspend()
             if !phase.ownsPhoto { phase = .suspended }
             await hardware.stop()
@@ -117,7 +121,11 @@ final class CameraController {
 
     func finishEjection(for id: UUID) {
         guard case .ejecting(let photo) = phase, photo.id == id else { return }
-        phase = .revealed(photo)
+        phase = .developing(photo)
+        development.begin(active: isActive) { [weak self] in
+            guard let self, case .developing(let current) = self.phase, current.id == id else { return }
+            self.phase = .revealed(current)
+        }
     }
 
     func setZoom(_ value: Double) async {

@@ -2,14 +2,14 @@
 
 Updated: 2026-09-21
 
-## Current phase: 4 — Photo ejection
+## Current phase: 5 — Print development
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 4 SCOPE | Adaptive paper ejection, identity-checked completion, undeveloped tones and Reduce Motion path; explicitly labeled simulator-only fixture |
-| WINDOWS CHECKS | PASS | Repository checks and four portable simulator-selector tests passed; these do not compile Swift |
-| MACOS CI | PENDING — FINAL LAYOUT | [Run 35595345948 attempt 2](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35595345948/attempts/2) passed build, 14 unit tests and 4 UI tests on unchanged `c0b346b`. Final action-layout fix and repeated-capture checks need a new run |
-| SIMULATOR QA | IN REVIEW | Print sizing reviewed. Next-photo action now replaces the shutter row to remain visible. Initial normal-motion test missed a tap under slow simulator queries; unchanged repeat passed, so root cause is unconfirmed. Repeated captures added to retain coverage |
+| CODE COMPLETE | YES — PHASE 5 SCOPE | Time/hold/optional motion feed one bounded model; explicit developing state; active-only sampling and timer; accessible boost and pause/resume |
+| WINDOWS CHECKS | PASS | Repository structure, whitespace and privacy XML checks passed; these do not compile Swift |
+| MACOS CI | PENDING | Phase 5 implementation awaits Apple build and tests |
+| SIMULATOR QA | PENDING — PHASE 5 | Phase 4 final screenshots reviewed; new tests cover automatic development and hold under Reduce Motion |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-21
 
 ## Next work
 
-Pass Phase 4 build/tests and inspect screenshots. Phase 5 will extend the brief undeveloped ejection into time/hold/shake development. The simulator fixture is a generated color target, not evidence of camera hardware behavior. It is compiled out of device and Release builds.
+Pass Phase 5 build/tests and inspect developing/revealed screenshots. Then implement the Core Image film engine. Physical motion thresholds, tactile quality and VoiceOver behavior remain pending device testing.
 
 ## Passed phase evidence
 
@@ -31,6 +31,7 @@ Pass Phase 4 build/tests and inspect screenshots. Phase 5 will extend the brief 
 - Phase 1: [run 35589592568](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35589592568), commit `d20bdb8e133a6c250aefb401a0493da69041d638`: unsigned build, 2 UI tests, screenshot export and Codex screenshot review passed. macOS 26.6.2, Xcode 26.6, Swift 6.3.3, XcodeGen 2.46.0.
 - Phase 2: [run 35591875477](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35591875477), commit `0826ebedbfbe2484038befdbe9f89d6f1475bcbd`: unsigned build, 9 unit tests and 2 UI tests passed; permission-screen screenshots reviewed. Capture-settings isolation and a startup/interruption race were fixed before this gate passed.
 - Phase 3: [run 35593541614](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35593541614), commit `9b9c068fd478c1674d569acceb37a15bb0807f99`: unsigned build, 14 unit tests and 2 UI tests passed; the original WAV is bundled and decodable. Hardware feedback remains pending.
+- Phase 4: [run 35597060396](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35597060396), commit `4c4c925cb81cf0da308c1daec2716e0c9b0a4c01`: unsigned build, 14 unit tests and 4 UI tests passed, including three consecutive normal-motion captures. Normal/Reduce Motion final screenshots reviewed; next-photo action visible. An initial missed simulator tap did not recur on an unchanged repeat or the final run; its exact cause is unconfirmed.
 
 ## Manual QA still required
 

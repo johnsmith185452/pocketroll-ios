@@ -4,7 +4,7 @@ struct PhotoPaperView: View {
     let photo: CapturedPhoto
     let developmentProgress: Double
 
-    private var progress: Double { min(max(developmentProgress, 0), 1) }
+    private var progress: Double { developmentProgress.isFinite ? min(max(developmentProgress, 0), 1) : 0 }
 
     var body: some View {
         VStack(spacing: 0) {

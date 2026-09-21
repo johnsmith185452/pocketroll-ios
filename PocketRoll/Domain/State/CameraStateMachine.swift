@@ -31,7 +31,8 @@ struct CameraStateMachine {
             return capture.id == request.id && capture.createdAt == request.createdAt && !capture.data.isEmpty
         case let (.processing(capture), .ejecting(photo)):
             return capture.id == photo.id && capture.createdAt == photo.createdAt && photo.originalURL.isFileURL
-        case let (.ejecting(current), .revealed(photo)):
+        case let (.ejecting(current), .developing(photo)),
+             let (.developing(current), .revealed(photo)):
             return current == photo
         case let (.processing(current), .saveFailed(pending, _)),
              let (.saveFailed(current, _), .processing(pending)):

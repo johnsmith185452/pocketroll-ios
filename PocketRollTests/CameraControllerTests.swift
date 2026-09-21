@@ -44,12 +44,32 @@ final class CameraControllerTests: XCTestCase {
         await controller.setActive(true)
         await controller.retrySave()
         controller.finishEjection(for: pending.id)
+        controller.development.advance(seconds: 12)
         guard case .revealed(let photo) = controller.phase else {
             return XCTFail("The retry should finish the same capture.")
         }
         XCTAssertEqual(photo.id, pending.id)
         let captures = await hardware.captureCount
         XCTAssertEqual(captures, 1)
+    }
+
+    func testDevelopmentPausesInBackgroundAndRetainsTheSamePhoto() async {
+        let controller = CameraController(hardware: TestCamera(), originals: TestOriginalStore())
+        await controller.setActive(true)
+        await controller.capture()
+        guard case .ejecting(let photo) = controller.phase else { return XCTFail("Expected saved print.") }
+        controller.finishEjection(for: UUID())
+        XCTAssertEqual(controller.phase, .ejecting(photo))
+        controller.finishEjection(for: photo.id)
+        controller.development.advance(seconds: 2)
+        let progress = controller.development.progress.value
+        await controller.setActive(false)
+        controller.development.advance(seconds: 30)
+        XCTAssertEqual(controller.development.progress.value, progress)
+        XCTAssertEqual(controller.phase, .developing(photo))
+        await controller.setActive(true)
+        controller.development.advance(seconds: 12)
+        XCTAssertEqual(controller.phase, .revealed(photo))
     }
 
     func testDuplicateShutterRequestCannotStartWhileSaving() async {

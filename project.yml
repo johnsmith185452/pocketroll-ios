@@ -34,6 +34,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
         NSCameraUsageDescription: Allow camera access to capture photos with POCKET 01.
+        NSMotionUsageDescription: Gentle movement can help develop your print. Waiting and holding work too.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

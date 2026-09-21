@@ -23,8 +23,17 @@ final class PhotoEjectionTests: XCTestCase {
             let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true AND hittable == true"), object: shutter)
             XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
             shutter.tap()
+            if reduceMotion {
+                let hold = app.buttons["develop.hold"]
+                XCTAssertTrue(hold.waitForExistence(timeout: 10))
+                let developing = XCTAttachment(screenshot: app.screenshot())
+                developing.name = "SIMULATED developing print - Reduce Motion"
+                developing.lifetime = .keepAlways
+                add(developing)
+                hold.press(forDuration: 2)
+            }
             let next = app.buttons["photo.next"]
-            guard next.waitForExistence(timeout: 15) else {
+            guard next.waitForExistence(timeout: 25) else {
                 XCTFail("Capture \(exposure) did not reach the next-photo action.\n\(app.debugDescription)")
                 return
             }

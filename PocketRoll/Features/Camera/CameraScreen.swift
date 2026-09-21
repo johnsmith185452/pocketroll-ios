@@ -36,7 +36,9 @@ struct CameraScreen: View {
 
                     if model.phase.ownsPhoto {
                         Group {
-                            if case .revealed = model.phase {
+                            if case .developing = model.phase {
+                                DevelopmentControls(model: model.development)
+                            } else if case .revealed = model.phase {
                                 InstrumentButton(title: "Next photo") {
                                     Task { await model.nextPhoto() }
                                 }
@@ -132,14 +134,22 @@ struct CameraScreen: View {
             CameraNotice(title: "Keep this photo safe", message: "Your photo is still in memory. Keep POCKETROLL open, make space if needed, then retry. \(message)", actionTitle: "Retry save") {
                 Task { await model.retrySave() }
             }
-        case .ejecting(let photo), .revealed(let photo):
-            PhotoEjectionScene(photo: photo, isEjecting: isEjecting) { model.finishEjection(for: $0) }
+        case .ejecting(let photo), .developing(let photo), .revealed(let photo):
+            PhotoEjectionScene(photo: photo, isEjecting: isEjecting, developmentProgress: developmentProgress) { model.finishEjection(for: $0) }
         }
     }
 
     private var isEjecting: Bool {
         if case .ejecting = model.phase { return true }
         return false
+    }
+
+    private var developmentProgress: Double {
+        switch model.phase {
+        case .ejecting: 0
+        case .developing: model.development.progress.value
+        default: 1
+        }
     }
 
     @ViewBuilder private func permissionNotice(_ permission: CameraAuthorization) -> some View {
