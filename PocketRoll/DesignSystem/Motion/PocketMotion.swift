@@ -6,14 +6,16 @@ enum PocketMotion {
 }
 
 @propertyWrapper
+@MainActor
 struct PocketReduceMotion: DynamicProperty {
     @Environment(\.accessibilityReduceMotion) private var systemValue
 
     var wrappedValue: Bool {
         #if DEBUG && targetEnvironment(simulator)
-        systemValue || SimulatorCaptureFixture.reduceMotion
+        let fixtureValue = SimulatorCaptureFixture.reduceMotion
+        return systemValue || fixtureValue
         #else
-        systemValue
+        return systemValue
         #endif
     }
 }
