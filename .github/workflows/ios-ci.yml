@@ -1,0 +1,99 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: macOS build and iPhone simulator tests
+    runs-on: macos-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Record Apple toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          {
+            sw_vers
+            xcodebuild -version
+            swift --version
+            xcrun simctl list devices available
+          } 2>&1 | tee artifacts/toolchain.log
+
+      - name: Make XcodeGen available
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version | tee artifacts/xcodegen-version.log
+
+      - name: Check simulator selection logic
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Generate and inspect Xcode project
+        run: |
+          set -euo pipefail
+          xcodegen generate --spec project.yml 2>&1 | tee artifacts/generate.log
+          xcodebuild -list -project PocketRoll.xcodeproj 2>&1 | tee artifacts/schemes.log
+
+      - name: Choose an available iPhone simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list --json > artifacts/simulators.json
+          device_id=$(python3 scripts/select_simulator.py artifacts/simulators.json)
+          echo "destination=platform=iOS Simulator,id=$device_id" >> "$GITHUB_OUTPUT"
+          echo "Selected iPhone simulator: $device_id"
+
+      - name: Build unsigned simulator application
+        env:
+          DESTINATION: ${{ steps.simulator.outputs.destination }}
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project PocketRoll.xcodeproj -scheme POCKETROLL \
+            -configuration Debug -destination "$DESTINATION" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath artifacts/Build.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/build.log
+
+      - name: Run simulator tests
+        env:
+          DESTINATION: ${{ steps.simulator.outputs.destination }}
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project PocketRoll.xcodeproj -scheme POCKETROLL \
+            -configuration Debug -destination "$DESTINATION" \
+            -destination-timeout 120 \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath artifacts/Tests.xcresult \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/tests.log
+
+      - name: Preserve build logs and test results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ios-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7

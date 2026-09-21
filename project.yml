@@ -1,0 +1,65 @@
+name: PocketRoll
+options:
+  minimumXcodeGenVersion: 2.44.0
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PocketRoll:
+    type: application
+    platform: iOS
+    sources:
+      - path: PocketRoll
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endriartono.pocketroll
+        PRODUCT_NAME: PocketRoll
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: POCKETROLL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+  PocketRollUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PocketRollUITests
+    dependencies:
+      - target: PocketRoll
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.endriartono.pocketroll.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  POCKETROLL:
+    build:
+      targets:
+        PocketRoll: all
+        PocketRollUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: PocketRollUITests
+          parallelizable: false
+    archive:
+      config: Release

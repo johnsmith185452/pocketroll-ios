@@ -1,0 +1,31 @@
+# Engineering decisions
+
+## D001 — Windows authoring, macOS validation
+
+Accepted 2026-09-21. Use the user's Windows computer for source control and code, and GitHub-hosted macOS for Xcode builds/tests. No local Windows Swift installation is needed. Simulator compilation initially needs no signing identity or Apple Developer membership. Real iPhone distribution is a separate gate.
+
+## D002 — Declarative project
+
+Use [XcodeGen](https://github.com/yonaskolb/XcodeGen) and `project.yml`; generate the Xcode project in CI and ignore it in Git. XcodeGen is a development tool explicitly requested by the owner, not a runtime dependency. Homebrew on the macOS runner supplies it when absent, and the workflow records its version. Revisit exact version pinning if generator drift produces instability.
+
+## D003 — Native baseline
+
+Use Swift 6 with strict concurrency, SwiftUI, and iOS 18 minimum. Ship no third-party runtime frameworks. Hardware/services stay outside views; introduce abstractions only for ownership, reuse or meaningful tests. Core Image precedes any Metal work. SwiftData stores metadata and the filesystem stores image assets.
+
+## D004 — CI environment and trust
+
+Use `macos-latest`, a maintained moving runner, and its default Xcode. Print OS/Xcode/Swift versions and discover an actually available iPhone simulator running iOS 18+. Fail with diagnostics if none exists. Pin checkout and artifact actions to verified release commit hashes; grant only `contents: read` and avoid retaining checkout credentials. Cancel superseded runs on the same ref and retain artifacts for seven days to limit waste.
+
+Sources: [runner images](https://github.com/actions/runner-images), [checkout](https://github.com/actions/checkout/releases/tag/v7.0.1), [artifact upload](https://github.com/actions/upload-artifact/releases/tag/v7.0.1), [project specification](https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md). Release refs verified on 2026-09-21. These are operational choices, not guarantees that a future runner never changes.
+
+## D005 — Provisional application identity
+
+Use `com.endriartono.pocketroll`, version 0.1.0, build 1 for unsigned development. Registration/availability of the bundle identifier is unverified and must be resolved in the owner's Apple Developer account before signed distribution. Target iPhone portrait first; captured image orientation handling remains a separate feature. Landscape UI and iPad support are outside the initial scope.
+
+## D006 — Privacy-first foundation
+
+The Phase 0 app has no network SDK, analytics, advertising, purchases or access to camera/Photos. Its privacy manifest declares no tracking, collected data or required-reason APIs. Reassess declarations when preferences/storage/framework usage changes; an empty initial manifest is not a completed release privacy review. Request permissions only when their features exist.
+
+## D007 — Safe local location and repository
+
+Create the project in `C:\Users\endri\Projects\pocketroll-ios`, outside OneDrive synchronization. Preserve the original empty Codex workspace. GitHub remote is `johnsmith185452/pocketroll-ios`, verified private at creation. GitHub CLI credentials live in the Windows credential store. Git commits use the user's existing Git identity.
