@@ -25,7 +25,7 @@ struct ShutterButton: View {
 }
 
 private struct MechanicalShutterStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @PocketReduceMotion private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

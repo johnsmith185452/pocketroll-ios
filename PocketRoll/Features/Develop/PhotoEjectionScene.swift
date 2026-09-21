@@ -4,7 +4,7 @@ struct PhotoEjectionScene: View {
     let photo: CapturedPhoto
     let isEjecting: Bool
     let finished: @MainActor (UUID) -> Void
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @PocketReduceMotion private var reduceMotion
     @State private var hasEjected = false
 
     var body: some View {
