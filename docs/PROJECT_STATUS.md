@@ -8,8 +8,8 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 1 SCOPE | Graphite/paper tokens, monospace HUD, viewfinder housing, shutter primitive, adaptive scrollable shell reviewed |
 | WINDOWS CHECKS | PASS | Repository checks, workflow YAML parse and Bash syntax passed |
-| MACOS CI | PENDING FOR PHASE 1 | Phase 0 passed; current code has not been pushed/tested |
-| SIMULATOR QA | PENDING FOR PHASE 1 | Launch and accessibility-text tests plus exported screenshots added |
+| MACOS CI | PASS BEFORE VISUAL FIX; RECHECK PENDING | [Run 35588313516](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35588313516), commit `78d799e`, built and passed 2 UI tests |
+| SIMULATOR QA | VISUAL FIX IN REVIEW | Normal layout inspected; largest-text scroll exposed status-bar bleed, now clipped at the scroll boundary; updated screenshots pending |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 

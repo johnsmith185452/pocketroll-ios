@@ -24,6 +24,10 @@ final class AppLaunchTests: XCTestCase {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         XCTAssertTrue(app.staticTexts["app.brand"].waitForExistence(timeout: 10))
+        let header = XCTAttachment(screenshot: app.screenshot())
+        header.name = "Accessibility text header"
+        header.lifetime = .keepAlways
+        add(header)
         app.scrollViews["camera.scroll"].swipeUp()
         XCTAssertTrue(app.buttons["camera.shutter"].exists)
         XCTAssertTrue(app.frame.contains(app.buttons["camera.shutter"].frame))

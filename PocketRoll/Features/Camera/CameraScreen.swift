@@ -51,6 +51,7 @@ struct CameraScreen: View {
                 .frame(maxWidth: .infinity, minHeight: geometry.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .clipped()
             .accessibilityIdentifier("camera.scroll")
         }
     }
