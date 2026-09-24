@@ -28,11 +28,10 @@ final class ShutterSoundService {
             logger.notice("[DEBUG-CM-AUDIO] after player init")
             trace("after player init")
             player.volume = 0.25
-            logger.notice("[DEBUG-CM-AUDIO] before prepareToPlay")
-            trace("before prepareToPlay")
-            player.prepareToPlay()
-            logger.notice("[DEBUG-CM-AUDIO] after prepareToPlay")
-            trace("after prepareToPlay")
+            // Diagnostic: isolate audio-hardware acquisition from player construction.
+            // AVAudioPlayer.play() will prepare on the first shutter if needed.
+            logger.notice("[DEBUG-CM-AUDIO] prepareToPlay deferred")
+            trace("prepareToPlay deferred")
             self.player = player
         } catch { logger.notice("Optional shutter sound is unavailable.") }
     }
