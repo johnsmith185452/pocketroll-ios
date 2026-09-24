@@ -6,10 +6,10 @@ Updated: 2026-09-24
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 7 FIXES AWAIT CI | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
+| CODE COMPLETE | YES — PHASE 7 | Recoverable SwiftData Rolls, stable exposure slots, thumbnails/detail/film/favorite/delete and bounded recipe v2 grain |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | IN PROGRESS — DIAGNOSTIC | Run 35962452600 at `8023c60`: new grain test reproduced 107–109-level outliers in all films at both sizes; 38 other unit tests passed. Rolls UI passed including deletion after relaunch; large-text smoke test needed repeated scrolling. Premultiplied-noise recipe v2 and scrolling fix await rerun |
-| SIMULATOR QA | IN PROGRESS | Contact sheet and detail reviewed. Bright grain speckles require correction (F003). Empty-Rolls grouping/deletion after relaunch awaits rerun |
+| MACOS CI | PASS | Run 35963780385 at `5724371`: unsigned build, all 39 unit tests and all 5 UI tests passed |
+| SIMULATOR QA | PASS — AUTOMATED FLOWS AND REVIEWED SCREENS | P400/MILK/MONO, contact sheet, scrolled detail and empty Rolls screenshots reviewed; bright outliers removed. Relaunch/favorite/delete and large-text controls passed |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: run macOS CI for recipe v2 and repeated large-text scrolling. Confirm all 39 unit and 5 UI tests pass and inspect fresh P400/MILK/MONO and Rolls screenshots. Grain regression is a four-second red-capable test from run 35962452600: a uniform midtone produced values 146/148 through 255 in all stocks at both 128 and 360px. Premultiplying the random RGBA input before the color matrix addresses the random-alpha amplification; v2 avoids old cached derivatives/thumbnails. Rolls storage/relaunch/delete flow passed that run. After this phase is green and visually reviewed, checkpoint and proceed to Phase 8 Camera Shelf. Hardware QA remains pending.
+Phase 7 gates passed and screenshots were reviewed. Next: Phase 8 Camera Shelf, with a small camera-definition model, Pocket 01 selection and navigation tests. Keep Pocket 01 as the sole working/free camera; preserve the current capture pipeline. After its CI and screenshot gate, proceed to Photos/share/preferences/privacy (Phase 9). Physical capture, motion, low-space recovery, backup/restore, VoiceOver and performance remain pending.
 
 ## Passed phase evidence
 
@@ -35,6 +35,8 @@ First unfinished gate: run macOS CI for recipe v2 and repeated large-text scroll
 - Phase 5: [run 35598590758](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35598590758), commit `4cdacfd6fc2b9735ede52f1f5ce0fb86fd1c7524`: unsigned build, 24 unit tests and 4 UI tests passed. Developing-print screenshot reviewed; hold control and progress visible. Real sensor response and VoiceOver remain pending.
 
 - Phase 6: [run 35600435606](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35600435606), commit `6cda89bcd7cd4d0fcef4cfb2d42d5b86abfa3421`: unsigned build, 29 unit tests and 4 UI tests passed. P400/MILK/MONO screenshots and visible print controls reviewed on 2026-09-24 after recovery from a usage-limited session. Initial typed tone-curve point mismatch fixed before this pass. Reference-photo quality and device profiling remain pending.
+
+- Phase 7: [run 35963780385](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35963780385), commit `572437103a8db581ba8ccb573ffbf8bafb0f7426`: unsigned build, 39 unit tests and 5 UI tests passed. Real temporary SwiftData storage covered reload, stable rolls, failed metadata writes, legacy/orphan originals, trash recovery and thumbnail deletion. Full capture/film/favorite/relaunch/delete/relaunch flow passed. Film v2 and Rolls screenshots reviewed. Fixed explicit empty-state accessibility grouping, scroll-to-visible UI interactions, and random-alpha grain amplification measured by a previously failing flat-field test.
 
 ## Manual QA still required
 
