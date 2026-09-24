@@ -8,10 +8,10 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 12 MACHINE SCOPE | Original icon, graphite launch, consistent Rolls navigation, validated support/privacy links and release identity |
 | WINDOWS CHECKS | PASS | Structure/whitespace/XML/JSON, six selector tests, YAML/Python syntax and opaque 1024px icon validated; original icon visually reviewed |
-| MACOS CI | PENDING — PHASE 12 | Phase 11 passed; new assets and two link-validation tests require Apple execution |
+| MACOS CI | BLOCKED — GITHUB BILLING | Run 35974738301 at 22e0295 never started: GitHub reports failed recent payments or spending limit. Phase 11 is green; Phase 12 Apple execution is unverified |
 | SIMULATOR QA | PENDING — PHASE 12 | Review final Settings/Rolls shots and built icon metadata |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
-| BLOCKERS | MANUAL RELEASE ACTIONS REMAIN | Signing, physical QA and public-page approval; no machine-development blocker |
+| BLOCKERS | OWNER ACTION REQUIRED | Re-enable GitHub Actions macOS jobs in Billing & plans. Signing, physical QA and public-page approval also remain |
 
 ## Completed setup
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: run Phase 12 checks, commit/push and inspect macOS CI. Expect 56 unit + 9 primary UI + 4 secondary UI tests, compiled icon/launch metadata and Release audit. Then freeze features and finish Phases 13–14 archive/signing workflow, Windows owner wizard and store package. Owner supplied POCKETROLL / endriartono1@gmail.com. The private support Site ID is appgprj_6ab4dc6f667c819186a3313c720c6847, checkout C:/Users/endri/OneDrive/Dokumen/ChatGPT/pocketroll/pocketroll-support; registration succeeded, first publish helper encountered Windows WSL bash selection and needs Git Bash on PATH. Preserve that identity. Public access needs explicit owner approval. Independent release drafts remain in ignored artifacts/release-draft. Phase 10 is deferred; physical quality is pending.
+First unfinished gate: owner resolves GitHub Actions billing/spending restriction, then rerun run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` (or the latest Phase 12 source SHA). GitHub's annotation says the job did not start because recent account payments failed or the spending limit needs increasing. Do not infer a code failure, change billing, make the repository public, or claim Phase 12 passed. Expected gate: 56 unit + 9 primary UI + 4 secondary UI, compiled icon/launch and Release audit. Independent Windows release preparation can continue. Private support Site ID appgprj_6ab4dc6f667c819186a3313c720c6847, checkout C:/Users/endri/OneDrive/Dokumen/ChatGPT/pocketroll/pocketroll-support; reuse its identity. Hosting packaging needs Windows-native tar with Git Bash. Public access requires explicit owner approval. Publisher POCKETROLL and support endriartono1@gmail.com are owner supplied. Release drafts are in ignored artifacts/release-draft. Physical quality and Phase 10 purchases remain unverified/deferred.
 
 ## Passed phase evidence
 
