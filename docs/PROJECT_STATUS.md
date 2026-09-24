@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-09-21
+Updated: 2026-09-24
 
 ## Current phase: 6 — Core Image films
 
@@ -8,7 +8,7 @@ Updated: 2026-09-21
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 6 SCOPE | P400/MILK/MONO recipes, actor-owned reusable context, bounded preview cache, orientation normalization, separate versioned JPEG derivatives and film selection |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PENDING | Phase 6 implementation awaits Apple build and image tests |
+| MACOS CI | PASS | Run 35600435606 at `6cda89b`: unsigned build, 29 unit tests and 4 UI tests passed |
 | SIMULATOR QA | PENDING — PHASE 6 | Phase 5 developing screenshot reviewed; film comparisons and revised print/control layout await CI |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
@@ -21,9 +21,9 @@ Updated: 2026-09-21
 - [Private GitHub repository](https://github.com/johnsmith185452/pocketroll-ios) created and `origin` configured; privacy verified through GitHub CLI.
 - No Swift/Xcode/macOS installed on Windows. No signing credentials requested or stored.
 
-## Next work
+## NEXT WORK
 
-Pass Phase 6 build/tests and inspect all three film screenshots. Then implement recoverable Rolls storage and SwiftData metadata. Reference-photo color quality, physical motion thresholds, tactile quality and VoiceOver behavior remain pending device testing.
+First unfinished gate: download/review the Phase 6 P400/MILK/MONO screenshots from run 35600435606. The run passed; artifact transfer is slow and is being retried, not an Xcode failure. Source is committed and synced at `6cda89b`. Then checkpoint Phase 6 evidence and implement recoverable Rolls storage and SwiftData metadata. Reference-photo color quality, physical motion thresholds, tactile quality and VoiceOver behavior remain pending device testing.
 
 ## Passed phase evidence
 
