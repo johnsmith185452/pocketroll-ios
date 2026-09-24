@@ -6,7 +6,7 @@ Native SwiftUI application for iOS 18 and later, developed from Windows and buil
 
 ## Current state
 
-Capture, mechanical feedback, photo ejection, development, P400/MILK/MONO films, recoverable Rolls, Camera Shelf, Photos/share export and preferences are implemented. Phases 0–9 passed macOS builds and automated tests. Physical iPhone quality and integrations remain unverified. Purchases are deferred; hardening, final assets and release preparation are next. See [project status](docs/PROJECT_STATUS.md) for exact evidence and remaining work.
+Capture, mechanical feedback, photo ejection, development, P400/MILK/MONO films, recoverable Rolls, Camera Shelf, Photos/share export and preferences are implemented. Hardening passed real macOS Debug/Release builds and two-iPhone simulator tests. Final icon/launch/links are committed, but Phase 12 Apple checks are blocked by GitHub billing/spending. Physical iPhone quality remains unverified. Purchases are deferred. See [project status](docs/PROJECT_STATUS.md) for exact evidence and remaining work.
 
 ## Working from Windows
 
@@ -30,6 +30,19 @@ Windows cannot build or run the iOS application. Pushing application changes sta
 - `docs` — product, phased plan, decisions, evidence and release gates.
 
 Feature, domain and service directories are added with their first implementation, rather than populated with empty files. Runtime frameworks come from Apple; XcodeGen is a macOS build tool, not an app dependency.
+
+## Apple setup and release
+
+Start with the [Windows-to-TestFlight guide](docs/TESTFLIGHT_GUIDE.md). Its repeatable owner wizard runs in Git Bash:
+
+```bash
+cd "$HOME/Projects/pocketroll-ios"
+bash scripts/apple-setup.sh
+```
+
+It guides the Apple account steps that require the owner and streams signing secrets to the private GitHub repository. Do not run it in an agent session or paste credentials into chat. The manual **iOS Release preparation** workflow defaults to an unsigned device archive; signed export and upload are separate, explicit modes. The workflow is prepared but has not executed on macOS yet. No signed build, TestFlight upload or App Store submission is claimed.
+
+The [store package](docs/APP_STORE_METADATA.md), [privacy draft](docs/PRIVACY_POLICY.md), [support copy](docs/SUPPORT.md) and [release evidence](docs/RELEASE_EVIDENCE.md) record what is ready and what still needs owner/device verification.
 
 ## Engineering references
 

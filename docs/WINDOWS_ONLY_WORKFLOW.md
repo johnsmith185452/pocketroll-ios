@@ -49,6 +49,10 @@ Use the run whose `headSha` matches the implementation under review. Inspect fai
 
 If GitHub reports billing, permissions, Actions policy or unavailable macOS capacity, preserve that exact external blocker and ask the owner only for the required account action. Do not enable paid usage or weaken repository privacy automatically. Ordinary simulator builds need no Apple certificate, profile or Developer account.
 
-## Device delivery later
+## Device delivery
 
-A simulator build is not an installable iPhone release. Later phases must register the app, supply signing credentials through GitHub Secrets, create an archive on macOS and upload to TestFlight through the owner's Apple account. Never commit signing material. Physical testing is separately recorded in `MANUAL_DEVICE_TESTS.md`.
+A simulator build is not an installable iPhone release. The manual `ios-release.yml` workflow is prepared with unsigned archive, signed export and intentional upload modes. Follow [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md) and run the owner wizard in Git Bash only when Apple setup is needed. Its credentials stay outside Git and are streamed into GitHub Secrets. Physical testing is separately recorded in `MANUAL_DEVICE_TESTS.md`.
+
+On 2026-09-24, GitHub rejected Phase 12's run 35974738301 before runner allocation for a payment/spending-limit condition. The owner is handling billing. Re-run iOS CI on current main after that is resolved, then run unsigned release preparation. Prepared workflows do not prove archive/signing success.
+
+Use UTF-8 explicitly when a Windows script reads/writes source or Markdown; the portable check rejects invalid text encoding. Python can use `-X utf8` or explicit `encoding="utf-8"` in file operations.

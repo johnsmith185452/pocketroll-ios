@@ -7,6 +7,9 @@ try {
         'docs/PRODUCT_SPEC.md', 'docs/IMPLEMENTATION_PLAN.md', 'docs/PROJECT_STATUS.md',
         'docs/DECISIONS.md', 'docs/KNOWN_ISSUES.md', 'docs/WINDOWS_ONLY_WORKFLOW.md',
         'docs/MANUAL_DEVICE_TESTS.md', 'docs/RELEASE_CHECKLIST.md',
+        'docs/TESTFLIGHT_GUIDE.md', 'docs/APP_STORE_METADATA.md', 'docs/PRIVACY_POLICY.md',
+        'docs/SUPPORT.md', 'docs/RELEASE_EVIDENCE.md', '.github/workflows/ios-release.yml',
+        'scripts/release.py', 'scripts/apple-setup.sh',
         'PocketRoll/App/PocketRollApp.swift'
     )
     foreach ($path in $required) {
@@ -26,6 +29,10 @@ try {
     if ($forbidden) { throw "Forbidden generated or sensitive paths: $($forbidden -join ', ')" }
 
     foreach ($path in $tracked) {
+        if ($path -match '\.(md|swift|yml|py|ps1|sh|svg|json|plist|xcprivacy)$') {
+            $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
+            [System.IO.File]::ReadAllText((Join-Path $repoRoot $path), $utf8) | Out-Null
+        }
         if ($path -match '\.(plist|xcprivacy)$') {
             $readerSettings = [System.Xml.XmlReaderSettings]::new()
             $readerSettings.DtdProcessing = [System.Xml.DtdProcessing]::Ignore

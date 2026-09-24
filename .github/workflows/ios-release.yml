@@ -1,0 +1,92 @@
+name: iOS Release preparation
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: unsigned builds evidence; export signs an IPA; upload sends a build to App Store Connect
+        type: choice
+        options: [unsigned, export, upload]
+        default: unsigned
+        required: true
+      build_number:
+        description: Unused integer 1-9999 for version 1.0.0; blank uses this workflow run number
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pocketroll-release
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: iPhone Release archive
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Record Apple tools and current export options
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          { sw_vers; xcodebuild -version; swift --version; } 2>&1 | tee artifacts/toolchain.log
+          xcodebuild -help > artifacts/xcodebuild-help.log 2>&1
+          if xcrun altool --help > artifacts/altool-help.log 2>&1; then
+            echo 'Recorded installed upload-tool help.'
+          else
+            echo 'altool help unavailable; delivery uses xcodebuild export.'
+          fi
+          if ! command -v xcodegen >/dev/null 2>&1; then brew install xcodegen; fi
+          xcodegen --version | tee artifacts/xcodegen-version.log
+          xcodegen generate --spec project.yml | tee artifacts/generate.log
+
+      - name: Check delivery policy and selection logic
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Build unsigned device archive
+        if: inputs.mode == 'unsigned'
+        env:
+          RELEASE_MODE: unsigned
+          BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+          POCKETROLL_PRIVACY_POLICY_URL: ${{ vars.POCKETROLL_PRIVACY_POLICY_URL }}
+          POCKETROLL_SUPPORT_URL: ${{ vars.POCKETROLL_SUPPORT_URL }}
+        run: |
+          set -euo pipefail
+          python3 scripts/release.py 2>&1 | tee artifacts/release-driver.log
+
+      - name: Sign archive and explicitly selected delivery
+        if: inputs.mode != 'unsigned'
+        env:
+          RELEASE_MODE: ${{ inputs.mode }}
+          BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID }}
+          POCKETROLL_PRIVACY_POLICY_URL: ${{ vars.POCKETROLL_PRIVACY_POLICY_URL }}
+          POCKETROLL_SUPPORT_URL: ${{ vars.POCKETROLL_SUPPORT_URL }}
+        run: |
+          set -euo pipefail
+          python3 scripts/release.py 2>&1 | tee artifacts/release-driver.log
+
+      - name: Preserve private archive evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ios-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/
+          retention-days: 7
+          if-no-files-found: warn
