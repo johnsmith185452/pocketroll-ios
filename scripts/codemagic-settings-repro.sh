@@ -8,13 +8,6 @@ export_attachments() {
             --path artifacts/Settings.xcresult --output-path artifacts/settings-screenshots \
             > artifacts/Settings-attachments.log 2>&1 || true
     fi
-    if [[ -n "${device_id:-}" ]]; then
-        container=$(xcrun simctl get_app_container "$device_id" com.endriartono.pocketroll data 2>/dev/null || true)
-        if [[ -n "$container" && -f "$container/Library/Caches/AudioTrace.txt" ]]; then
-            cp "$container/Library/Caches/AudioTrace.txt" artifacts/audio-diagnostic.log
-            cat artifacts/audio-diagnostic.log
-        fi
-    fi
 }
 trap export_attachments EXIT
 
