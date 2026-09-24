@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push target-family correction and inspect Phase 11 rerun. Run 35970948367 at `b88f42d` passed 54 unit + 9 UI on iPhone 17e and 4 UI on iPhone 17 Pro Max, iOS 26.5. Release compiled but the audit caught an unintended iPad declaration: XcodeGen's target preset overrode the project-level family. Each target now explicitly sets iPhone only; the strict audit is retained. Largest-text screenshots reviewed on both phones; repeat the gate. Release audit now runs first for faster failure feedback. Then proceed to Phase 12 original icon/launch/refinement and Phases 13â€“14 frozen-feature release preparation. Phase 10 stays deferred. Physical performance/iOS 18/device integrations remain pending.
+First unfinished gate: Phase 12 final assets and release links. Integrate the original aperture-P icon and graphite launch color, make Rolls navigation background consistent, and add validated HTTPS policy/support links before feature freeze. Owner supplied publisher POCKETROLL and support endriartono1@gmail.com. Public URLs still need approval/publication. Then finish Phases 13–14 archive/signing workflow, Windows owner wizard and store package. Phase 10 remains deferred; physical QA is pending. Independent release drafts are retained under ignored artifacts/release-draft; the private support Site project ID is appgprj_6ab4dc6f667c819186a3313c720c6847 in the task workspace pocketroll-support directory.
 
 ## Passed phase evidence
 
@@ -45,3 +45,5 @@ Phase 9 evidence: [run 35967129879](https://github.com/johnsmith185452/pocketrol
 ## Manual QA still required
 
 Broader simulator/device layout matrix, VoiceOver review, camera lenses, capture performance, haptics, Core Motion, Photos integration, hardware safe-area behavior, thermal behavior and real-world performance. Signing, TestFlight and App Store operations are not attempted.
+
+Phase 11 evidence: [run 35972950869](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35972950869), commit `f5e401fa15b48abe2488bf78e5676ca6df425a10`. Optimized Release build and real bundle audit passed; 54 unit, 9 primary UI and 4 secondary UI tests passed. Only expected destination/AppIntents notices appeared, with no Swift source warnings. Prior same-source UI screenshots at b88f42d were reviewed at 1170×2532 and 1320×2868; the final correction only tightened device-family configuration. XcodeGen target-level presets required an explicit iPhone override on each target.

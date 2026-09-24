@@ -7,7 +7,7 @@
 | F003 | RESOLVED | Bright grain outliers are visible in film previews, especially 360px Rolls thumbnails | Run 35962452600 reproduced 107–109-level outliers. Recipe v2 premultiplies random RGBA before the matrix; the regression, full suite and fresh film/Rolls screenshot review passed in run 35963780385 |
 | T001 | OBSERVED ONCE | Phase 4 normal-motion simulator UI test missed a capture tap during slow UI queries; exact cause unconfirmed | Unchanged repeat and final three-capture test passed. Keep the repeated-capture regression flow and inspect artifacts if this recurs |
 | T002 | RESOLVED | Phase 11 native Copy locator searched Button instead of the observed Cell; Rolls test tapped offscreen Delete without scrolling, and its actual label was only 20pt high | Correct locator, explicit foreground detail scroll and 44pt label; 9 primary and 4 secondary UI tests passed in run 35970948367 |
-| R002 | FIXED / RERUN PENDING | Actual Release bundle advertised iPad because XcodeGen target presets overrode the project-level device family | Set iPhone family on each target; retain strict built-bundle audit. Run 35970948367 compiled Release but correctly failed this audit |
+| R002 | RESOLVED | Actual Release bundle advertised iPad because XcodeGen target presets overrode the project-level device family | Set iPhone family on each target; strict actual-bundle audit and full suite passed in run 35972950869 |
 | R001 | RELEASE BLOCKER | Bundle ID registration, signing team, icon assets, signed archive and distribution are unverified | Phases 12–14 and owner Apple account actions |
 | Q001 | PENDING | No physical iPhone QA or performance evidence | Execute manual test matrix when a device build is available |
 
