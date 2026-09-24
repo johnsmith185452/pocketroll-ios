@@ -8,8 +8,8 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 9 SCOPE | Add-only Photos export, native share, independent temporary copies, render/deletion lease, persisted preferences and privacy copy |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PENDING — PHASE 9 | Phase 8 passed at `fdc027e`; new export/preferences code and tests await Apple compilation |
-| SIMULATOR QA | PENDING — PHASE 9 | Preferences/relaunch and updated print controls await CI and screenshot review |
+| MACOS CI | PASS — PHASE 9 | Run 35967129879 at `90ae8bb`: unsigned build, 52 unit tests and 7 UI tests |
+| SIMULATOR QA | PASS — PHASE 9 SCOPE | Preferences/relaunch passed; Preferences and updated revealed-print screenshots reviewed |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push Phase 9 and inspect macOS CI. Expected suite: 52 unit tests and 7 UI tests. Fix failures and review Preferences plus updated revealed-print screenshots. Export tests cover permission refusal, Photos write errors, independent copies, rendering/deletion races, cancellation, stale-share completion and cleanup. Native Photos/share device QA remains pending. After this gate, document StoreKit deferral while physical core stability is unverified, then continue independent Phase 11 hardening and Phases 12–14 assets/release preparation. Do not stop merely because this phase passes.
+First unfinished work: Phase 11 hardening. Add a Release simulator build with compiled-fixture/privacy audit, broader simulator layout coverage, native share-sheet smoke coverage and remaining lifecycle tests. Phase 10 StoreKit is deferred (D018), because physical core stability and paid product definitions are unverified; this does not block independent hardening and Phases 12–14 assets/release preparation. Physical Photos/share/performance QA remains pending. Continue automatically after each machine gate.
 
 ## Passed phase evidence
 
@@ -38,8 +38,10 @@ First unfinished gate: push Phase 9 and inspect macOS CI. Expected suite: 52 uni
 
 - Phase 7: [run 35963780385](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35963780385), commit `572437103a8db581ba8ccb573ffbf8bafb0f7426`: unsigned build, 39 unit tests and 5 UI tests passed. Real temporary SwiftData storage covered reload, stable rolls, failed metadata writes, legacy/orphan originals, trash recovery and thumbnail deletion. Full capture/film/favorite/relaunch/delete/relaunch flow passed. Film v2 and Rolls screenshots reviewed. Fixed explicit empty-state accessibility grouping, scroll-to-visible UI interactions, and random-alpha grain amplification measured by a previously failing flat-field test.
 
-## Manual QA still required
-
 Phase 8 evidence: [run 35965070656](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35965070656), commit `fdc027e88922123eab5a4dda12838413b0b6b649`. Pocket 01 Shelf, camera selection guards, film preservation and resume tests passed. Screenshot reviewed on 2026-09-24: original vector camera, included films and Use action are legible and reachable.
+
+Phase 9 evidence: [run 35967129879](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35967129879), commit `90ae8bbede384672335f5e40e35632862ac5fdd0`. Build, 52 unit tests and 7 UI tests passed. Export tests cover permission refusal, Photos write errors, independent copies, rendering/deletion races, cancellation, stale callbacks and expiry cleanup. Preferences persisted across process relaunch. Preferences and P400 revealed-print screenshots reviewed: Save/Share and Next are visible, copy is legible and privacy content scrolls. Native device integrations remain unverified.
+
+## Manual QA still required
 
 Broader simulator/device layout matrix, VoiceOver review, camera lenses, capture performance, haptics, Core Motion, Photos integration, hardware safe-area behavior, thermal behavior and real-world performance. Signing, TestFlight and App Store operations are not attempted.
