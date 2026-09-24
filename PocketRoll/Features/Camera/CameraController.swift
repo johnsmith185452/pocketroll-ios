@@ -82,7 +82,9 @@ final class CameraController {
             zoomFactor = try await hardware.zoom(to: zoomFactor)
             guard isActive, lifecycleID == request, phase == .booting else { return }
             phase = .ready
+            logger.notice("[DEBUG-CM-AUDIO] before feedback prepare")
             feedback.prepare()
+            logger.notice("[DEBUG-CM-AUDIO] after feedback prepare")
         } catch {
             if isActive, lifecycleID == request { phase = .error(error.localizedDescription) }
         }

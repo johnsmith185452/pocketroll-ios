@@ -8,6 +8,12 @@ export_attachments() {
             --path artifacts/Settings.xcresult --output-path artifacts/settings-screenshots \
             > artifacts/Settings-attachments.log 2>&1 || true
     fi
+    if [[ -n "${device_id:-}" ]]; then
+        xcrun simctl spawn "$device_id" log show --last 20m --style compact \
+            --predicate 'subsystem == "com.endriartono.pocketroll"' 2>&1 \
+            | grep -F '[DEBUG-CM-AUDIO]' > artifacts/audio-diagnostic.log || true
+        cat artifacts/audio-diagnostic.log
+    fi
 }
 trap export_attachments EXIT
 
