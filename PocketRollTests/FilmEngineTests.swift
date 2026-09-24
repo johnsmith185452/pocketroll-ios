@@ -12,7 +12,7 @@ final class FilmEngineTests: XCTestCase {
         let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
         let context = CIContext(options: [.workingColorSpace: space, .outputColorSpace: space])
         for size in [128, 360] {
-            let extent = CGRect(x: 0, y: 0, width: size, height: size)
+            let extent = CGRect(x: 0, y: 0, width: CGFloat(size), height: CGFloat(size))
             let source = CIImage(color: CIColor(red: 0.5, green: 0.5, blue: 0.5)).cropped(to: extent)
             for stock in FilmStock.allCases {
                 let result = try FilmRecipe.apply(stock, to: source)
