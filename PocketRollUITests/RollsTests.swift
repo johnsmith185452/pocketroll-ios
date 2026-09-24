@@ -34,9 +34,10 @@ final class RollsTests: XCTestCase {
         print.tap()
         let delete = app.buttons["photo.delete"]
         scrollTo(delete, in: app)
+        XCTAssertGreaterThanOrEqual(delete.frame.height, 44)
         delete.tap()
         let confirmation = app.buttons["Delete original and copies"]
-        XCTAssertTrue(confirmation.waitForExistence(timeout: 10), app.debugDescription)
+        guard confirmation.waitForExistence(timeout: 10) else { return XCTFail(app.debugDescription) }
         confirmation.tap()
         XCTAssertTrue(app.otherElements["rolls.empty"].waitForExistence(timeout: 10))
         attach(app, name: "SIMULATED empty Rolls after deletion")
@@ -51,11 +52,18 @@ final class RollsTests: XCTestCase {
 
     @MainActor
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
+        let detail = app.scrollViews["photo.detail.scroll"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        // Actions follow the portrait print. Exercise the actual foreground scroller before
+        // trusting accessibility geometry during a freshly pushed navigation transition.
+        detail.swipeUp()
         for _ in 0..<5 {
-            if element.exists && element.isHittable && app.frame.insetBy(dx: 0, dy: 44).contains(element.frame) { return }
-            app.swipeUp()
+            if element.exists && element.isHittable && element.frame.height >= 44 && app.frame.insetBy(dx: 0, dy: 44).contains(element.frame) { return }
+            if element.exists && element.frame.minY < 44 { detail.swipeDown() }
+            else { detail.swipeUp() }
         }
         XCTAssertTrue(element.isHittable)
+        XCTAssertTrue(app.frame.insetBy(dx: 0, dy: 44).contains(element.frame))
     }
 
     @MainActor

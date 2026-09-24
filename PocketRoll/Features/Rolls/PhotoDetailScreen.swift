@@ -37,8 +37,10 @@ struct PhotoDetailScreen: View {
                         .disabled(library.isMutating || exporter.isOccupied)
                     if let error = library.errorMessage { Text(error).foregroundStyle(PocketTheme.accent).font(.footnote) }
                     Rectangle().fill(PocketTheme.hairline).frame(height: 1)
-                    Button("Delete photo", role: .destructive) { confirmingDelete = true }
-                        .frame(minHeight: 44).accessibilityIdentifier("photo.delete")
+                    Button(role: .destructive) { confirmingDelete = true } label: {
+                        Text("Delete photo").frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                        .accessibilityIdentifier("photo.delete")
                         .disabled(library.isMutating || exporter.isOccupied)
                 }
                 .padding(24)
@@ -47,6 +49,7 @@ struct PhotoDetailScreen: View {
             } else { Text("This photo is no longer in Rolls.").padding(28) }
         }
         .background(PocketTheme.graphite)
+        .accessibilityIdentifier("photo.detail.scroll")
         .foregroundStyle(PocketTheme.paper)
         .navigationTitle("Print")
         .navigationBarTitleDisplayMode(.inline)

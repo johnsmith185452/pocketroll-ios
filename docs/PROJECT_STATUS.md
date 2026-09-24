@@ -8,7 +8,7 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 11 MACHINE SCOPE | Release build/audit, two dynamically selected iPhones, native sharing/largest-text coverage, lifecycle regressions and 44pt preference rows |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PENDING — PHASE 11 | Phase 9 passed at `90ae8bb`; expanded suite and Release audit await execution |
+| MACOS CI | FIXED LOCALLY / RERUN PENDING — PHASE 11 | Run 35969235649 built and passed 54 unit tests; native Copy locator and Rolls delete interaction failed. Actual hierarchy identified Copy as a Cell and Delete as a 20pt label below the viewport. Fixes await rerun |
 | SIMULATOR QA | PENDING — PHASE 11 | Two-device screenshots, native sharing and largest-text export await execution/review |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push Phase 11, inspect expanded CI and fix failures. Expected: 54 unit + 9 UI tests on the primary available iPhone; 4 UI tests on a different available iPhone; unsigned Release build and built-bundle privacy/fixture audit. Review actual model names/screenshot dimensions, native activity sheet and largest-text export reachability. Windows checks and six portable selector tests passed. After this gate, proceed to Phase 12 original icon/launch/final visual assets, then freeze features and prepare Phases 13–14 signing/TestFlight/store materials. Phase 10 remains deferred (D018). Physical performance and iOS 18/device integrations stay pending.
+First unfinished gate: push Phase 11 UI corrections and inspect the rerun. Run 35969235649 at `18742a8` passed build/54 unit tests/largest-text export, but failed native Copy lookup (actual iOS Cell) and the Rolls delete-confirmation interaction (no scroll occurred before the tap). Copy lookup now uses the observed cell; Delete has 44pt inside its actual label and the test targets the detail scroller before tapping. Expected full gate: 54 unit + 9 UI on the primary iPhone, 4 UI on a different iPhone, unsigned Release build/audit. Review screenshots afterward. Then proceed to Phase 12 original icon/launch/refinement and Phases 13–14 frozen-feature release preparation. Phase 10 stays deferred. Physical performance/iOS 18/device integrations remain pending.
 
 ## Passed phase evidence
 

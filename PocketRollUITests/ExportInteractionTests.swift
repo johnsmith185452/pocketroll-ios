@@ -10,7 +10,8 @@ final class ExportInteractionTests: XCTestCase {
         XCTAssertTrue(share.waitForExistence(timeout: 25))
         reveal(share, in: app)
         share.tap()
-        let copy = app.buttons["Copy"]
+        // The native iOS activity collection exposes actions as cells, not app buttons.
+        let copy = app.cells["Copy"]
         let appeared = copy.waitForExistence(timeout: 20)
         attach(app, named: "Native print share sheet")
         let hierarchy = XCTAttachment(string: app.debugDescription)
