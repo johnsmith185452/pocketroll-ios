@@ -64,6 +64,7 @@ struct RollsScreen: View {
                 }
             }
             .toolbarBackground(PocketTheme.graphite, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in PhotoDetailScreen(id: id, library: library) }
         }
         .tint(PocketTheme.paper)

@@ -15,6 +15,11 @@ def audit(app):
     assert not info.get("NSPhotoLibraryUsageDescription"), "Photos read access is outside the scope"
     assert not info.get("UIBackgroundModes"), "No background mode is needed"
     assert info.get("UIDeviceFamily") == [1], f"Initial release targets iPhone; got {info.get('UIDeviceFamily')}"
+    assert info.get("CFBundleShortVersionString") == "1.0.0", "Unexpected release version"
+    assert info.get("ITSAppUsesNonExemptEncryption") is False, "Review encryption declaration"
+    assert info.get("UILaunchScreen", {}).get("UIColorName") == "LaunchBackground", "Missing graphite launch color"
+    assert info.get("CFBundleIcons", {}).get("CFBundlePrimaryIcon", {}).get("CFBundleIconName") == "AppIcon", "Missing compiled app icon"
+    assert (app / "Assets.car").is_file(), "Asset catalog was not bundled"
     binary = (app / info["CFBundleExecutable"]).read_bytes()
     for fixture in [b"--ui-test-camera", b"SIMULATOR TEST FRAME", b"UITestCaptures", b"SimulatorCaptureFixture"]:
         assert fixture not in binary, "Simulator fixture leaked into Release"
@@ -29,7 +34,7 @@ def audit(app):
         "NSPrivacyAccessedAPICategoryUserDefaults": {"CA92.1"},
     }, "Review the privacy declaration when APIs change"
     assert (app / "pocket-shutter.wav").is_file(), "Missing original sound"
-    print("PASS: built Release identity, purpose strings, privacy manifest and excluded test fixtures.")
+    print("PASS: built Release identity, icon/launch assets, purpose strings, privacy manifest and excluded test fixtures.")
     print("This audit does not prove device performance, signing or App Store acceptance.")
 
 

@@ -10,7 +10,7 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
@@ -25,6 +25,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.endriartono.pocketroll
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_NAME: PocketRoll
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        POCKETROLL_PRIVACY_POLICY_URL: ""
+        POCKETROLL_SUPPORT_URL: ""
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
     info:
@@ -37,7 +40,11 @@ targets:
         NSCameraUsageDescription: Allow camera access to capture photos with POCKET 01.
         NSMotionUsageDescription: Gentle movement can help develop your print. Waiting and holding work too.
         NSPhotoLibraryAddUsageDescription: Save a processed copy of your print to Photos. Your original stays in POCKETROLL.
-        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        PocketRollPrivacyPolicyURL: $(POCKETROLL_PRIVACY_POLICY_URL)
+        PocketRollSupportURL: $(POCKETROLL_SUPPORT_URL)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
   PocketRollTests:

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>POCKETROLL aperture P</title>
+  <desc>An original angular P, a circular aperture and a short ejected strip.</desc>
+  <rect width="1024" height="1024" fill="#111213"/>
+  <path d="M240 208H784V640H384V816H240Z" fill="#F0EBDB"/>
+  <circle cx="540" cy="428" r="144" fill="#111213"/>
+  <rect x="496" y="720" width="288" height="96" fill="#D6B06E"/>
+</svg>
