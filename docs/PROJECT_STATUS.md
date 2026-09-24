@@ -6,10 +6,10 @@ Updated: 2026-09-24
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 7 SCOPE | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
+| CODE COMPLETE | STORAGE IMPLEMENTED; VISUAL FIX UNDER DIAGNOSIS | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | FIX AWAITING CI — PHASE 7 | Run 35960488723 at `98c91bb`: app build, 38 unit tests and 4/5 UI tests passed. Final empty-Rolls UI query failed; captured accessibility hierarchy proves deletion completed. Explicit empty-state grouping fixes the query contract; rerun pending |
-| SIMULATOR QA | PENDING — PHASE 7 | Phase 6 P400/MILK/MONO and print layout reviewed; Rolls/relaunch/delete await CI |
+| MACOS CI | IN PROGRESS — DIAGNOSTIC | Run 35962452600 at `8023c60`: app build passed; 39 unit tests (including new grain bounds) and 5 UI tests pending. Prior runs passed 38 unit tests; Rolls UI needed explicit accessibility grouping and fully visible test controls |
+| SIMULATOR QA | IN PROGRESS | Contact sheet and detail reviewed. Bright grain speckles require correction (F003). Empty-Rolls grouping/deletion after relaunch awaits rerun |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
