@@ -24,5 +24,5 @@ xcodebuild test -project PocketRoll.xcodeproj -scheme POCKETROLL \
     -destination-timeout 120 -derivedDataPath build/DerivedData \
     -resultBundlePath artifacts/Settings.xcresult \
     -parallel-testing-enabled NO \
-    -only-testing:PocketRollUITests/SettingsTests/testRelaunchAfterSettingsScreenshotWithoutChanges \
+    -only-testing:PocketRollUITests/SettingsTests/testRelaunchAfterEnablingSoundAndScreenshot \
     CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/settings.log
