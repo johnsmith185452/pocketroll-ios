@@ -2,16 +2,17 @@
 
 Updated: 2026-09-24
 
-## Current phase: 12 — Final assets; Apple CI blocked, release preparation staged
+## Current phase: 12 — Final assets; Codemagic migration prepared, Apple revalidation pending
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 12 MACHINE SCOPE | Original icon, graphite launch, consistent Rolls navigation, validated support/privacy links and release identity |
 | WINDOWS CHECKS | PASS | Structure/whitespace/XML/JSON, 13 portable tests, YAML/Python syntax and opaque 1024px icon validated; original icon visually reviewed |
-| MACOS CI | BLOCKED — GITHUB BILLING | Run 35974738301 at 22e0295 never started: GitHub reports failed recent payments or spending limit. Phase 11 is green; Phase 12 Apple execution is unverified |
+| CODEMAGIC MACOS CI | PENDING | Active manual YAML workflow prepared. No Codemagic run yet; Phase 12 Apple execution is unverified. Historical Phase 11 GitHub macOS run passed |
+| UNIT / UI TESTS | PENDING — CURRENT CANDIDATE | Historical Phase 11: 54 unit + 9 primary UI + 4 secondary UI. Current candidate expects 56 unit + 9 + 4 but has not executed |
 | SIMULATOR QA | PENDING — PHASE 12 | Review final Settings/Rolls shots and built icon metadata |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
-| BLOCKERS | OWNER ACTION REQUIRED | Re-enable GitHub Actions macOS jobs in Billing & plans. Signing, physical QA and public-page approval also remain |
+| BLOCKERS | OWNER ACTION REQUIRED | Codemagic is at its login page in the current browser; owner must sign in and authorize the private GitHub repository before the first build. Signing, physical QA and public-page approval remain later gates |
 
 ## Completed setup
 
@@ -23,9 +24,9 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: owner resolves GitHub Actions billing/spending, then dispatch iOS CI on current main. The owner said they will fix billing but has not confirmed resolution. Run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner. Do not change billing/repository privacy or claim Phase 12 passed. Expected gate: 56 unit + 9 primary UI + 4 secondary UI, compiled icon/launch and Release audit. After that, dispatch iOS Release preparation in unsigned mode, inspect actual iPhoneOS/arm64 archive and installed Xcode export help; fix real failures before any signed delivery.
+First unfinished gate: owner signs in to a **personal** Codemagic account and connects the private GitHub repository, then run manual `ios-ci` on the current `main` SHA. GitHub run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner due to billing; GitHub Actions is no longer the active Apple path. Expected current gate: 56 unit + 9 primary UI + 4 secondary UI, compiled icon/launch and Release audit. Diagnose any Codemagic failure from logs and rerun after fixing it. After that, start manual `ios-archive`, inspect the actual iPhoneOS/arm64 archive and installed Xcode export help before signed delivery.
 
-Independent Phases 13–14 preparation is now implemented: manual unsigned/export/upload workflow, scripts/release.py with profile/preflight/cleanup checks, eight-stage Windows owner wizard, metadata/privacy/support drafts, TestFlight guide and evidence/checklist. Thirteen portable tests and bash syntax/library/secret-name checks pass. No archive, signing or upload has executed. ShellCheck is unavailable; the interactive owner wizard was not run.
+Independent Phases 13–14 preparation includes manual Codemagic unsigned archive, signed export and upload workflows, scripts/release.py with profile/preflight/cleanup checks, an eight-stage Windows owner wizard adapted to Codemagic secret entry, metadata/privacy/support drafts, TestFlight guide and evidence/checklist. No archive, signing or upload has executed. The interactive owner wizard was not run.
 
 The support Site is privately deployed and awaits the owner's answer to a public-access question. Project ID `appgprj_6ab4dc6f667c819186a3313c720c6847`; checkout `C:/Users/endri/OneDrive/Dokumen/ChatGPT/pocketroll/pocketroll-support`; source `894610e8c37153cf1ebd57486f0acc863329030f`; version `appgprj_6ab4dc6f667c819186a3313c720c6847~appgver_7c9e2bf5bf6881918d5a80603d829686`; successful deployment `appgdep_6ab4dff91f208191a7900d6644646f30`. Review URL https://pocketroll-support.zay-kaliwang-1218.chatgpt.site and /privacy.html. Do not register a second site. Windows publishing uses Git Bash on PATH and TAR_OPTIONS=--force-local; do not store short-lived credentials. If public access is approved, change its audience and configure the real URLs in source/GitHub variables, then verify the final app build. Owner publisher/contact: POCKETROLL / endriartono1@gmail.com. Physical quality and purchases remain pending/deferred.
 

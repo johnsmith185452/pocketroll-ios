@@ -9,7 +9,7 @@
 | T002 | RESOLVED | Phase 11 native Copy locator searched Button instead of the observed Cell; Rolls test tapped offscreen Delete without scrolling, and its actual label was only 20pt high | Correct locator, explicit foreground detail scroll and 44pt label; 9 primary and 4 secondary UI tests passed in run 35970948367 |
 | R002 | RESOLVED | Actual Release bundle advertised iPad because XcodeGen target presets overrode the project-level device family | Set iPhone family on each target; strict actual-bundle audit and full suite passed in run 35972950869 |
 | R001 | RELEASE BLOCKER | Bundle ID registration, signing team, icon assets, signed archive and distribution are unverified | Phases 12–14 and owner Apple account actions |
-| C001 | EXTERNAL BLOCKER | GitHub rejected Phase 12 macOS job before runner allocation: failed recent payments or spending limit | Owner checks Billing & plans, re-enables Actions, then rerun 35974738301; do not change billing or repository privacy |
+| C001 | HISTORICAL BLOCKER / MIGRATION PENDING | GitHub rejected Phase 12 macOS job before runner allocation: failed recent payments or spending limit | GitHub macOS workflows are now manual references. Execute current candidate in personal Codemagic; no Apple validation is claimed until that passes |
 | Q001 | PENDING | No physical iPhone QA or performance evidence | Execute manual test matrix when a device build is available |
 
 CI failures belong here when persistent or externally blocked. Close issues with a concrete fix/evidence; preserve historical context in commits rather than claiming unrun checks passed.

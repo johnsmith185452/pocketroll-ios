@@ -1,0 +1,77 @@
+workflows:
+  ios-ci:
+    name: iOS validation (unsigned)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      xcode: latest
+    # No webhook events: each macOS run is started deliberately while using free minutes.
+    triggering:
+      events: []
+    scripts:
+      - name: Release audit and simulator tests
+        script: bash scripts/codemagic-ci.sh
+    artifacts:
+      - artifacts/*.log
+      - artifacts/*.json
+      - artifacts/Tests.xcresult
+      - artifacts/Layout.xcresult
+      - artifacts/screenshots/**
+      - artifacts/layout-screenshots/**
+
+  ios-archive:
+    name: iPhone archive (unsigned evidence)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      vars:
+        RELEASE_MODE: unsigned
+    triggering:
+      events: []
+    scripts:
+      - name: Generate and audit iPhoneOS archive
+        script: bash scripts/codemagic-release.sh
+    artifacts:
+      - artifacts/*.log
+      - artifacts/Archive.xcresult
+
+  ios-export:
+    name: Signed App Store IPA (no upload)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      groups:
+        - ios_delivery
+      vars:
+        RELEASE_MODE: export
+    triggering:
+      events: []
+    scripts:
+      - name: Sign and export IPA
+        script: bash scripts/codemagic-release.sh
+    artifacts:
+      - artifacts/*.log
+      - artifacts/export/*.ipa
+      - artifacts/export/*.plist
+
+  ios-testflight:
+    name: Upload signed build to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      groups:
+        - ios_delivery
+      vars:
+        RELEASE_MODE: upload
+    triggering:
+      events: []
+    scripts:
+      - name: Sign and upload to App Store Connect
+        script: bash scripts/codemagic-release.sh
+    artifacts:
+      - artifacts/*.log
+      - artifacts/export/*.ipa
+      - artifacts/export/*.plist

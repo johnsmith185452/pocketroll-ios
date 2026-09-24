@@ -188,13 +188,11 @@ TOTAL_STAGES=8
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 ENV_FILE="$PWD/.env.apple-setup"
-export GH_REPO="johnsmith185452/pocketroll-ios"
-export PATH="$PATH:/c/Program Files/GitHub CLI"
 umask 077
-command -v gh >/dev/null || { warn "Install/open Git Bash with GitHub CLI available."; exit 1; }
 command -v openssl >/dev/null || { warn "Open this script in Git for Windows Bash, which includes OpenSSL."; exit 1; }
-gh auth status >/dev/null 2>&1 || { warn "Run gh auth login in your terminal; never send tokens in chat."; exit 1; }
-[[ "$(gh repo view --json isPrivate --jq .isPrivate)" == "true" ]] || { warn "The expected GitHub repository must remain private."; exit 1; }
+command -v clip.exe >/dev/null || { warn "Windows clipboard is required for secure Codemagic entry."; exit 1; }
+CLIPBOARD_HAS_SECRET=0
+trap 'if (( CLIPBOARD_HAS_SECRET )); then printf "" | clip.exe || true; fi' EXIT
 
 need() { [[ -n "$2" ]] || { warn "$1 is required. Re-run when ready."; exit 1; }; }
 local_file() {
@@ -206,12 +204,14 @@ local_file() {
   [[ -f "$converted" ]] || { warn "File not found. Re-run with its full path."; exit 1; }
   printf -v "$key" '%s' "$converted"
 }
-check_writes() {
-  if (( ${#SKIPPED[@]} )); then
-    for item in "${SKIPPED[@]}"; do warn "$item"; done
-    warn "Setup is incomplete. Fix the GitHub write failure before continuing."
-    exit 1
-  fi
+codemagic_value() {
+  local name="$1" value="$2"
+  printf '%s' "$value" | clip.exe
+  CLIPBOARD_HAS_SECRET=1
+  step "Codemagic app > Settings > Environment variables > add $name to group ios_delivery. Paste the clipboard value. Select Secret and save."
+  confirm "Did you save $name as a Secret in ios_delivery?" || exit 1
+  printf '' | clip.exe
+  CLIPBOARD_HAS_SECRET=0
 }
 
 banner "POCKETROLL / Apple setup from Windows"
@@ -223,8 +223,6 @@ step "In Membership details, find Team ID. This is public configuration, not a p
 ask APPLE_TEAM_ID "Paste the ten-character Team ID:"
 [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]] || { warn "Expected a ten-character Team ID."; exit 1; }
 write_env APPLE_TEAM_ID "$APPLE_TEAM_ID"
-set_var APPLE_TEAM_ID "$APPLE_TEAM_ID"
-check_writes
 pause
 
 stage "Register POCKETROLL"
@@ -296,33 +294,32 @@ step "Generate and download the .mobileprovision file."
 local_file PROFILE_FILE "Path to the downloaded .mobileprovision"
 pause
 
-stage "Store signing material in private GitHub Secrets"
-say "The workflow uses three signing secrets. Values are sent through stdin; they are never printed or saved in .env."
-confirm "Store this P12, its password and profile in the private POCKETROLL repository's Actions secrets?" || exit 1
-set_secret IOS_CERTIFICATE_BASE64 "$(base64 < "$P12_FILE" | tr -d '\r\n')"
-set_secret IOS_CERTIFICATE_PASSWORD "$IOS_CERTIFICATE_PASSWORD"
-set_secret IOS_PROFILE_BASE64 "$(base64 < "$PROFILE_FILE" | tr -d '\r\n')"
+stage "Store signing material in Codemagic"
+open_url "https://codemagic.io/apps"
+say "Open pocketroll-ios > Settings > Environment variables. Create group ios_delivery. Clipboard values are never printed or saved in .env."
+codemagic_value APPLE_TEAM_ID "$APPLE_TEAM_ID"
+codemagic_value IOS_CERTIFICATE_BASE64 "$(base64 < "$P12_FILE" | tr -d '\r\n')"
+codemagic_value IOS_CERTIFICATE_PASSWORD "$IOS_CERTIFICATE_PASSWORD"
+codemagic_value IOS_PROFILE_BASE64 "$(base64 < "$PROFILE_FILE" | tr -d '\r\n')"
 unset IOS_CERTIFICATE_PASSWORD
-check_writes
 pause
 
 stage "App Store Connect upload key"
 open_url "https://appstoreconnect.apple.com/access/integrations/api"
 step "Users and Access > Integrations > App Store Connect API > Team Keys. The Account Holder may first need to request API access."
-step "Generate a Team API key with Developer access for build uploads. This guide uses an issuer ID, so choose a Team key."
+step "Generate a Team API key with App Manager access for Codemagic upload. Choose a Team key."
 step "Download its .p8 once and keep it securely outside this repository. Copy Key ID and Issuer ID."
 ask ASC_KEY_ID "Paste Key ID:"
 ask ASC_ISSUER_ID "Paste Issuer ID:"
 [[ "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ && "$ASC_ISSUER_ID" =~ ^[A-Fa-f0-9-]{36}$ ]] || { warn "Check the Key ID and Issuer ID."; exit 1; }
 local_file API_KEY_FILE "Path to the downloaded AuthKey_....p8"
 openssl pkey -in "$API_KEY_FILE" -noout >/dev/null
-confirm "Store this private key as the repository's upload secret?" || exit 1
 write_env ASC_KEY_ID "$ASC_KEY_ID"
 write_env ASC_ISSUER_ID "$ASC_ISSUER_ID"
-set_var ASC_KEY_ID "$ASC_KEY_ID"
-set_var ASC_ISSUER_ID "$ASC_ISSUER_ID"
-set_secret ASC_PRIVATE_KEY "$(cat "$API_KEY_FILE")"
-check_writes
+open_url "https://codemagic.io/apps"
+codemagic_value ASC_KEY_ID "$ASC_KEY_ID"
+codemagic_value ASC_ISSUER_ID "$ASC_ISSUER_ID"
+codemagic_value ASC_PRIVATE_KEY "$(cat "$API_KEY_FILE")"
 pause
 
 stage "Public support and privacy URLs"
@@ -336,9 +333,8 @@ for key in POCKETROLL_PRIVACY_POLICY_URL POCKETROLL_SUPPORT_URL; do
   open_url "${!key}"
   confirm "Does this final page open publicly and show the correct POCKETROLL details?" || exit 1
   write_env "$key" "${!key}"
-  set_var "$key" "${!key}"
+  codemagic_value "$key" "${!key}"
 done
-check_writes
 say "No build was uploaded. Next follow docs/TESTFLIGHT_GUIDE.md: signed export first, then an intentional upload."
 pause
 finish

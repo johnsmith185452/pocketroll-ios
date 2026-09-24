@@ -3,13 +3,13 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 try {
     $required = @(
-        'AGENTS.md', 'README.md', 'project.yml', '.github/workflows/ios-ci.yml',
+        'AGENTS.md', 'README.md', 'project.yml', 'codemagic.yaml', '.github/workflows/ios-ci.yml',
         'docs/PRODUCT_SPEC.md', 'docs/IMPLEMENTATION_PLAN.md', 'docs/PROJECT_STATUS.md',
         'docs/DECISIONS.md', 'docs/KNOWN_ISSUES.md', 'docs/WINDOWS_ONLY_WORKFLOW.md',
         'docs/MANUAL_DEVICE_TESTS.md', 'docs/RELEASE_CHECKLIST.md',
         'docs/TESTFLIGHT_GUIDE.md', 'docs/APP_STORE_METADATA.md', 'docs/PRIVACY_POLICY.md',
         'docs/SUPPORT.md', 'docs/RELEASE_EVIDENCE.md', '.github/workflows/ios-release.yml',
-        'scripts/release.py', 'scripts/apple-setup.sh',
+        'scripts/release.py', 'scripts/codemagic-ci.sh', 'scripts/codemagic-release.sh', 'scripts/apple-setup.sh',
         'PocketRoll/App/PocketRollApp.swift'
     )
     foreach ($path in $required) {

@@ -1,20 +1,6 @@
 # Windows-only workflow
 
-## Setup and location
-
-The source repository is `C:\Users\endri\Projects\pocketroll-ios`; the remote is [johnsmith185452/pocketroll-ios](https://github.com/johnsmith185452/pocketroll-ios), private. The original OneDrive task directory is preserved.
-
-Git, PowerShell and GitHub CLI are sufficient on Windows. Official installers, when missing:
-
-```powershell
-winget install --id Git.Git --exact --source winget
-winget install --id GitHub.cli --exact --source winget
-git --version
-gh --version
-gh auth status
-```
-
-If a newly installed `gh` is not on the current process PATH, open a new terminal or invoke `C:\Program Files\GitHub CLI\gh.exe` directly. Use `gh auth login --hostname github.com --git-protocol https --web --scopes workflow` if needed; sign in at GitHub and authorize GitHub CLI. Never paste tokens into chat or source. Verify credential-store use with `gh auth status`; do not choose insecure plaintext storage. See the [official authentication manual](https://cli.github.com/manual/gh_auth_login).
+The source repository is `C:\Users\endri\Projects\pocketroll-ios`; the remote [johnsmith185452/pocketroll-ios](https://github.com/johnsmith185452/pocketroll-ios) is private. Windows + Codex author code, GitHub stores source, Codemagic supplies macOS/Xcode, and TestFlight plus a physical iPhone supply hardware validation. The original OneDrive task directory is preserved.
 
 ## Edit, check, commit, push
 
@@ -22,37 +8,21 @@ If a newly installed `gh` is not on the current process PATH, open a new termina
 Set-Location "$env:USERPROFILE\Projects\pocketroll-ios"
 git status
 pwsh -NoProfile -File scripts/check-repository.ps1
+python -m unittest discover -s scripts/tests -v
 git diff --check
 git diff
-# Stage only reviewed paths, then make a logical commit.
+# Stage reviewed paths, make a logical commit, then push:
 git push origin main
-gh run list --workflow ios-ci.yml --limit 5
 ```
 
-The portable check validates required files, whitespace, excluded path policy, XML and JSON. It does not compile Swift or certify the absence of every possible secret. Review the staged diff before committing. The Python simulator-selector tests use only the standard library and run in CI; they may also run on Windows if Python is already present:
+The portable check validates required files, whitespace, excluded paths, XML and JSON. It does not compile Swift or certify every possible secret. Use UTF-8 for Windows source/document scripts. Git for Windows, PowerShell and Python are sufficient locally. GitHub CLI is useful for private repository status, but GitHub Actions no longer builds Apple changes automatically.
 
-```powershell
-python -m unittest discover -s scripts/tests -v
-```
+## Build on Codemagic
 
-Do not install a Windows Apple toolchain or attempt to run XcodeGen on Windows. GitHub Actions uses `project.yml` to generate `PocketRoll.xcodeproj` on macOS, prints tool versions, discovers an available iPhone simulator, builds without signing, and runs every test in the shared POCKETROLL scheme.
+Follow [Codemagic setup and operation](CODEMAGIC.md). Start **ios-ci** manually on the current `main` commit after meaningful code changes. Check that Codemagic's source SHA matches the reviewed commit. It generates `PocketRoll.xcodeproj` from `project.yml`, chooses available iPhone simulators, audits the optimized Release bundle, runs unit and UI tests without Apple signing, and preserves useful logs/results/screenshots. Never install an unsupported Windows Apple toolchain or claim Apple compilation from static checks.
 
-## Read CI evidence
-
-```powershell
-gh run view RUN_ID --json status,conclusion,headSha,url,jobs
-gh run view RUN_ID --log-failed
-gh run download RUN_ID --dir artifacts
-```
-
-Use the run whose `headSha` matches the implementation under review. Inspect failures, fix, push and repeat. Artifacts contain generation/scheme/build/test logs and xcresult bundles; failed early steps may produce only partial logs. Update status with the actual commit and URL. Keep an unexecuted job PENDING/BLOCKED, not PASS.
-
-If GitHub reports billing, permissions, Actions policy or unavailable macOS capacity, preserve that exact external blocker and ask the owner only for the required account action. Do not enable paid usage or weaken repository privacy automatically. Ordinary simulator builds need no Apple certificate, profile or Developer account.
+On failure, read the first meaningful compiler/test error in the Codemagic build log or artifacts, fix its root cause, commit, push and rerun. Record exact run URL, source SHA and counts in `PROJECT_STATUS.md`. An unexecuted or skipped build stays PENDING. The old GitHub Actions macOS files are dispatch-only references; GitHub run 35974738301 was rejected before runner allocation by account billing and proves nothing about Phase 12 code.
 
 ## Device delivery
 
-A simulator build is not an installable iPhone release. The manual `ios-release.yml` workflow is prepared with unsigned archive, signed export and intentional upload modes. Follow [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md) and run the owner wizard in Git Bash only when Apple setup is needed. Its credentials stay outside Git and are streamed into GitHub Secrets. Physical testing is separately recorded in `MANUAL_DEVICE_TESTS.md`.
-
-On 2026-09-24, GitHub rejected Phase 12's run 35974738301 before runner allocation for a payment/spending-limit condition. The owner is handling billing. Re-run iOS CI on current main after that is resolved, then run unsigned release preparation. Prepared workflows do not prove archive/signing success.
-
-Use UTF-8 explicitly when a Windows script reads/writes source or Markdown; the portable check rejects invalid text encoding. Python can use `-X utf8` or explicit `encoding="utf-8"` in file operations.
+After current `ios-ci` passes, start **ios-archive** manually for an unsigned iPhoneOS archive. Later, with Apple membership, public support/privacy pages and encrypted `ios_delivery` variables ready, use **ios-export** to prove signing before deliberately starting **ios-testflight**. The [TestFlight guide](TESTFLIGHT_GUIDE.md) covers those account steps. An unsigned archive or signed App Store IPA is not direct iPhone installation; TestFlight processing and [physical device tests](MANUAL_DEVICE_TESTS.md) remain separate gates.

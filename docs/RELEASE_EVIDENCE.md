@@ -9,7 +9,7 @@ Candidate: 1.0.0. Public publisher POCKETROLL, support endriartono1@gmail.com. N
 | Simulator scope | iPhone 17e and iPhone 17 Pro Max, iOS 26.5; automated launch, large text and native sharing on both |
 | Screenshot review | Normal/Reduce Motion, developing print, all films, Rolls, Shelf, Preferences, native share and largest text reviewed during phases 4–11. Largest-text resolutions 1170×2532 and 1320×2868 |
 | Phase 12 source `22e0295134bb74f0b362ab6db40daacb20a22fd1` | Windows checks PASS. [CI 35974738301](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35974738301) NOT EXECUTED: GitHub billing/spending restriction, no runner steps. New icon/launch/links are not Apple-verified |
-| Archive / signed export / upload | PENDING. Workflow prepared; macOS account block prevents execution |
+| Archive / signed export / upload | PENDING. Codemagic workflows prepared; none executed |
 | Real iPhone / iOS 18 / performance | PENDING. No measurements or physical integration results |
 
 ## Source audit
@@ -24,10 +24,10 @@ No app entitlements file or extra capability is requested. The signed workflow w
 
 ## Recoverable verification sequence
 
-1. Owner resolves GitHub Actions billing/spending and confirms jobs may run.
-2. Dispatch iOS CI at the latest main and inspect every step; expected 56 unit + 9 primary UI + 4 secondary UI, plus Release audit. Review Phase 12 screenshots.
-3. Dispatch unsigned Release preparation at that source; inspect actual iPhoneOS/arm64 archive, bundle audit, build number and installed Xcode export help.
-4. Review/fix the prepared signing path against that help; complete the owner wizard, public pages, signed export and intentional upload.
+1. Connect the private repository to a personal Codemagic account if needed.
+2. Start Codemagic `ios-ci` manually at latest main and inspect every step; expected 56 unit + 9 primary UI + 4 secondary UI, plus Release audit. Review Phase 12 screenshots.
+3. Start Codemagic `ios-archive` at that source; inspect actual iPhoneOS/arm64 archive, bundle audit and build number.
+4. Review/fix the prepared signing path against installed Xcode; complete the owner wizard, public pages, `ios-export` and intentional `ios-testflight`.
 5. Record processed TestFlight build and physical QA; then complete store submission.
 
-Do not replace PENDING with PASS from source inspection or portable tests. GitHub artifacts expire after seven days; retain useful screenshots/log evidence privately before relying on it for a later release review. Exact source SHAs and run links remain in project status.
+Do not replace PENDING with PASS from source inspection or portable tests. Retain useful screenshots/log evidence privately before relying on it for a later release review. Exact source SHAs and run links remain in project status.

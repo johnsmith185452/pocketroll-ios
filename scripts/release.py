@@ -176,7 +176,7 @@ class Signing:
 def main():
     mode, number = preflight(os.environ)
     if sys.platform != "darwin":
-        raise RuntimeError("Archive execution requires the macOS GitHub Actions runner.")
+        raise RuntimeError("Archive execution requires a macOS Xcode runner.")
     from audit_release import audit
     artifacts = Path("artifacts")
     artifacts.mkdir(exist_ok=True)

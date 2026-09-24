@@ -19,11 +19,12 @@ Create an original identity. Do not copy Pico Cam layouts, assets, branding, ani
 
 ## Platform and build authority
 
-- The user's Windows machine is the control center. Use Windows → Git → private GitHub repository → GitHub-hosted macOS/Xcode → later TestFlight → physical iPhone.
+- The user's Windows machine is the control center. Use Windows → Git → private GitHub repository → personal Codemagic macOS/Xcode → later TestFlight → physical iPhone.
 - Windows may author Swift, run portable checks, maintain Git/GitHub and docs. Only real macOS execution proves Apple compilation, simulator tests, archives, or signing. Only relevant real-device evidence proves hardware behavior.
 - Never install unsupported macOS, unofficial Xcode, or virtualization workarounds. Local Swift for Windows is unnecessary.
 - `project.yml` is the project source of truth. XcodeGen runs on macOS; generated projects are ignored. Normal CI uses simulator builds without signing credentials or an Apple Developer account.
-- CI discovers an available iPhone simulator, prints tool versions, preserves diagnostics, and propagates build/test failures. Use a maintained macOS runner. Treat a failed or unexecuted CI gate as incomplete.
+- `codemagic.yaml` is the Apple build authority. Start `ios-ci` manually on `main` while conserving personal free minutes; inspect its commit, logs, Release audit, unit/UI test counts and screenshots before marking a gate passed. GitHub macOS workflows remain manual historical references.
+- CI discovers available iPhone simulators, prints tool versions, preserves diagnostics, and propagates build/test failures. Treat a failed or unexecuted CI gate as incomplete.
 - Read `docs/WINDOWS_ONLY_WORKFLOW.md` when operating the repository or diagnosing CI.
 
 ## Architecture and code
@@ -43,7 +44,7 @@ Create an original identity. Do not copy Pico Cam layouts, assets, branding, ani
 - Development progress is bounded from 0 through 1. Waiting always works; holding is an accessible accelerator and shaking is optional. Development changes fog, contrast, saturation, brightness and detail rather than merely fading opacity.
 - Respect Reduce Motion, VoiceOver, Dynamic Type, contrast and approximately 44pt minimum controls. Use safe areas and adaptive geometry. Never hard-code Dynamic Island coordinates or treat the cutout as a button.
 - Request camera/Photos access in context and handle restricted/denied access with useful recovery. Default to on-device processing and storage. Read the release checklist before changing privacy declarations or data flows.
-- Never store secrets, tokens, private keys, signing certificates, or profiles in Git. Use GitHub Secrets only when needed. Never log secrets or capture contents.
+- Never store secrets, tokens, private keys, signing certificates, or profiles in Git. Use Codemagic's encrypted `ios_delivery` group for signed builds. Never log secrets or capture contents.
 
 ## Gates and tests
 
