@@ -8,7 +8,7 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 11 MACHINE SCOPE | Release build/audit, two dynamically selected iPhones, native sharing/largest-text coverage, lifecycle regressions and 44pt preference rows |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | FIXED LOCALLY / RERUN PENDING — PHASE 11 | Run 35969235649 built and passed 54 unit tests; native Copy locator and Rolls delete interaction failed. Actual hierarchy identified Copy as a Cell and Delete as a 20pt label below the viewport. Fixes await rerun |
+| MACOS CI | FIXED LOCALLY / RERUN PENDING — PHASE 11 | Run 35970948367 passed 54 unit + 9 UI + 4 secondary UI and compiled Release. Strict audit caught target-level iPad preset overriding project-level iPhone family; explicit target settings await rerun |
 | SIMULATOR QA | PENDING — PHASE 11 | Two-device screenshots, native sharing and largest-text export await execution/review |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push Phase 11 UI corrections and inspect the rerun. Run 35969235649 at `18742a8` passed build/54 unit tests/largest-text export, but failed native Copy lookup (actual iOS Cell) and the Rolls delete-confirmation interaction (no scroll occurred before the tap). Copy lookup now uses the observed cell; Delete has 44pt inside its actual label and the test targets the detail scroller before tapping. Expected full gate: 54 unit + 9 UI on the primary iPhone, 4 UI on a different iPhone, unsigned Release build/audit. Review screenshots afterward. Then proceed to Phase 12 original icon/launch/refinement and Phases 13–14 frozen-feature release preparation. Phase 10 stays deferred. Physical performance/iOS 18/device integrations remain pending.
+First unfinished gate: push target-family correction and inspect Phase 11 rerun. Run 35970948367 at `b88f42d` passed 54 unit + 9 UI on iPhone 17e and 4 UI on iPhone 17 Pro Max, iOS 26.5. Release compiled but the audit caught an unintended iPad declaration: XcodeGen's target preset overrode the project-level family. Each target now explicitly sets iPhone only; the strict audit is retained. Largest-text screenshots reviewed on both phones; repeat the gate. Release audit now runs first for faster failure feedback. Then proceed to Phase 12 original icon/launch/refinement and Phases 13–14 frozen-feature release preparation. Phase 10 stays deferred. Physical performance/iOS 18/device integrations remain pending.
 
 ## Passed phase evidence
 

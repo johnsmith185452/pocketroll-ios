@@ -14,7 +14,7 @@ def audit(app):
     assert info.get("NSPhotoLibraryAddUsageDescription"), "Missing add-only Photos purpose string"
     assert not info.get("NSPhotoLibraryUsageDescription"), "Photos read access is outside the scope"
     assert not info.get("UIBackgroundModes"), "No background mode is needed"
-    assert info.get("UIDeviceFamily") == [1], "Initial release targets iPhone"
+    assert info.get("UIDeviceFamily") == [1], f"Initial release targets iPhone; got {info.get('UIDeviceFamily')}"
     binary = (app / info["CFBundleExecutable"]).read_bytes()
     for fixture in [b"--ui-test-camera", b"SIMULATOR TEST FRAME", b"UITestCaptures", b"SimulatorCaptureFixture"]:
         assert fixture not in binary, "Simulator fixture leaked into Release"

@@ -65,6 +65,19 @@ jobs:
           echo "secondary=platform=iOS Simulator,id=$second_id" >> "$GITHUB_OUTPUT"
           echo "Selected compact/default iPhone: $device_id; alternate large/default iPhone: $second_id"
 
+      - name: Build and audit unsigned Release simulator application
+        env:
+          DESTINATION: ${{ steps.simulator.outputs.destination }}
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project PocketRoll.xcodeproj -scheme POCKETROLL \
+            -configuration Release -destination "$DESTINATION" \
+            -derivedDataPath build/ReleaseDerivedData \
+            -resultBundlePath artifacts/Release.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/release.log
+          python3 scripts/audit_release.py build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/PocketRoll.app | tee artifacts/release-audit.log
+
       - name: Build unsigned simulator application
         env:
           DESTINATION: ${{ steps.simulator.outputs.destination }}
@@ -106,19 +119,6 @@ jobs:
             -only-testing:PocketRollUITests/AppLaunchTests \
             -only-testing:PocketRollUITests/ExportInteractionTests \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/layout.log
-
-      - name: Build and audit unsigned Release simulator application
-        env:
-          DESTINATION: ${{ steps.simulator.outputs.destination }}
-        run: |
-          set -euo pipefail
-          xcodebuild build \
-            -project PocketRoll.xcodeproj -scheme POCKETROLL \
-            -configuration Release -destination "$DESTINATION" \
-            -derivedDataPath build/ReleaseDerivedData \
-            -resultBundlePath artifacts/Release.xcresult \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee artifacts/release.log
-          python3 scripts/audit_release.py build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/PocketRoll.app | tee artifacts/release-audit.log
 
       - name: Export simulator test screenshots
         if: always()
