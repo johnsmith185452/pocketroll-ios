@@ -5,6 +5,13 @@ struct PhotoDetailScreen: View {
     let library: LibraryController
     @Environment(\.dismiss) private var dismiss
     @State private var confirmingDelete = false
+    @State private var exporter: ExportController
+
+    init(id: UUID, library: LibraryController) {
+        self.id = id
+        self.library = library
+        _exporter = State(initialValue: ExportController(exports: library.archive))
+    }
 
     private var photo: LibraryPhoto? { library.photos.first { $0.id == id } }
 
@@ -21,16 +28,18 @@ struct PhotoDetailScreen: View {
                     Text(photo.capture.createdAt.formatted(date: .abbreviated, time: .shortened))
                         .font(.system(.footnote, design: .monospaced)).foregroundStyle(PocketTheme.secondary)
                     FilmPicker(selection: photo.film) { stock in Task { _ = await library.selectFilm(stock, for: id) } }
-                        .disabled(library.isMutating || photo.isMissing)
+                        .disabled(library.isMutating || photo.isMissing || exporter.isOccupied)
+                    PhotoExportControls(photoID: id, controller: exporter)
+                        .disabled(library.isMutating || photo.isMissing).tint(PocketTheme.paper)
                     InstrumentButton(title: photo.isFavorite ? "Remove favorite" : "Favorite") { Task { await library.favorite(photo) } }
                         .accessibilityIdentifier("photo.favorite")
                         .accessibilityValue(photo.isFavorite ? "Favorite" : "Not favorite")
-                        .disabled(library.isMutating)
+                        .disabled(library.isMutating || exporter.isOccupied)
                     if let error = library.errorMessage { Text(error).foregroundStyle(PocketTheme.accent).font(.footnote) }
                     Rectangle().fill(PocketTheme.hairline).frame(height: 1)
                     Button("Delete photo", role: .destructive) { confirmingDelete = true }
                         .frame(minHeight: 44).accessibilityIdentifier("photo.delete")
-                        .disabled(library.isMutating)
+                        .disabled(library.isMutating || exporter.isOccupied)
                 }
                 .padding(24)
                 .frame(maxWidth: 520)
@@ -41,6 +50,8 @@ struct PhotoDetailScreen: View {
         .foregroundStyle(PocketTheme.paper)
         .navigationTitle("Print")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(PocketTheme.graphite, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .confirmationDialog("Delete this photo from POCKETROLL?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete original and copies", role: .destructive) {
                 Task {

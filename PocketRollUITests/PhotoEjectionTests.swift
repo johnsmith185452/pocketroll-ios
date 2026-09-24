@@ -38,6 +38,8 @@ final class PhotoEjectionTests: XCTestCase {
                 return
             }
             XCTAssertTrue(app.otherElements["photo.print"].exists)
+            XCTAssertTrue(app.buttons["photo.save"].exists)
+            XCTAssertTrue(app.buttons["photo.share"].exists)
             XCTAssertTrue(app.frame.contains(next.frame), "Next photo should be visible without scrolling.")
             if reduceMotion {
                 for stock in ["P400", "MILK", "MONO"] {

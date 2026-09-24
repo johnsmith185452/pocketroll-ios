@@ -35,6 +35,7 @@ targets:
         LSRequiresIPhoneOS: true
         NSCameraUsageDescription: Allow camera access to capture photos with POCKET 01.
         NSMotionUsageDescription: Gentle movement can help develop your print. Waiting and holding work too.
+        NSPhotoLibraryAddUsageDescription: Save a processed copy of your print to Photos. Your original stays in POCKETROLL.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

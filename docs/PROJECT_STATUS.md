@@ -2,14 +2,14 @@
 
 Updated: 2026-09-24
 
-## Current phase: 8 — Camera Shelf
+## Current phase: 9 — Export, preferences and privacy
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 8 SCOPE | Pocket 01 definition, original vector camera silhouette, shelf selection, shared modal lifecycle and selection guards |
+| CODE COMPLETE | YES — PHASE 9 SCOPE | Add-only Photos export, native share, independent temporary copies, render/deletion lease, persisted preferences and privacy copy |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PASS — PHASE 8 | Run 35965070656 at `fdc027e`: unsigned build, 41 unit tests and 6 UI tests |
-| SIMULATOR QA | PASS — PHASE 8 SCOPE | Camera Shelf screenshot reviewed; selection and camera-resume flow passed |
+| MACOS CI | PENDING — PHASE 9 | Phase 8 passed at `fdc027e`; new export/preferences code and tests await Apple compilation |
+| SIMULATOR QA | PENDING — PHASE 9 | Preferences/relaunch and updated print controls await CI and screenshot review |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished work: Phase 9 Photos add-only export, system share, persisted sound/haptics/shake preferences and privacy. Use independent processed export copies and test deletion/render races, permission refusal and cleanup. Phase 8 is checkpointed before this larger change. StoreKit stays gated on core/device stability; independent hardening and release preparation should continue afterward. Physical QA remains pending.
+First unfinished gate: push Phase 9 and inspect macOS CI. Expected suite: 52 unit tests and 7 UI tests. Fix failures and review Preferences plus updated revealed-print screenshots. Export tests cover permission refusal, Photos write errors, independent copies, rendering/deletion races, cancellation, stale-share completion and cleanup. Native Photos/share device QA remains pending. After this gate, document StoreKit deferral while physical core stability is unverified, then continue independent Phase 11 hardening and Phases 12–14 assets/release preparation. Do not stop merely because this phase passes.
 
 ## Passed phase evidence
 

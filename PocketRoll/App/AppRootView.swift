@@ -10,7 +10,7 @@ struct AppRootView: View {
             PocketTheme.graphite
                 .ignoresSafeArea()
             if let session {
-                CameraScreen(model: session.camera, library: session.library)
+                CameraScreen(model: session.camera, library: session.library, preferences: session.preferences)
             } else if let errorMessage {
                 CameraNotice(title: "Your library needs attention", message: "POCKETROLL could not open its storage. Existing photos have not been reset. \(errorMessage)", actionTitle: "Try again") { attempt += 1 }
                     .padding(28)

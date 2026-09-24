@@ -9,6 +9,7 @@ final class DevelopmentController {
     private(set) var isRunning = false
     var shakeEnabled = true {
         didSet {
+            preferences?.shakeEnabled = shakeEnabled
             guard isRunning else { return }
             if shakeEnabled { motion.start() } else { motion.stop() }
             detector = ShakeDetector()
@@ -16,18 +17,22 @@ final class DevelopmentController {
     }
 
     @ObservationIgnored private let motion: any DevelopmentMotionReading
+    @ObservationIgnored private let preferences: AppPreferences?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var detector = ShakeDetector()
     @ObservationIgnored private var completion: (@MainActor () -> Void)?
 
-    init(motion: (any DevelopmentMotionReading)? = nil) {
+    init(motion: (any DevelopmentMotionReading)? = nil, preferences: AppPreferences? = nil) {
         self.motion = motion ?? DevelopmentMotionService()
+        self.preferences = preferences
+        shakeEnabled = preferences?.shakeEnabled ?? true
     }
 
     deinit { ticker?.cancel() }
 
     func begin(active: Bool, completion: @escaping @MainActor () -> Void) {
         pause()
+        if let preferences { shakeEnabled = preferences.shakeEnabled }
         progress = DevelopmentProgress()
         detector = ShakeDetector()
         self.completion = completion

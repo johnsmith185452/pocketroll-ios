@@ -6,6 +6,7 @@ struct CameraScreen: View {
     @Environment(\.openURL) private var openURL
     let model: CameraController
     let library: LibraryController
+    let preferences: AppPreferences
     @State private var panel: CameraPanel?
 
     var body: some View {
@@ -32,7 +33,7 @@ struct CameraScreen: View {
                     HStack {
                         TechnicalLabel(model.phase.statusLabel)
                         Spacer()
-                        if !model.phase.ownsPhoto { shelfButton; zoomControl }
+                        if !model.phase.ownsPhoto { settingsButton; shelfButton; zoomControl }
                     }
                     .frame(minHeight: 44)
 
@@ -40,23 +41,9 @@ struct CameraScreen: View {
                         Group {
                             if case .developing = model.phase {
                                 DevelopmentControls(model: model.development)
-                            } else if case .revealed = model.phase {
-                                VStack(spacing: 16) {
-                                    FilmPicker(selection: model.film) { stock in
-                                        guard case .revealed(let photo) = model.phase else { return }
-                                        Task {
-                                            if await library.selectFilm(stock, for: photo.id) { model.selectFilm(stock) }
-                                        }
-                                    }
-                                    .disabled(library.isMutating)
-                                    ViewThatFits(in: .horizontal) {
-                                        HStack(spacing: 20) { nextPhoto; rollsButton }
-                                        VStack(spacing: 12) { nextPhoto; rollsButton }
-                                    }
-                                    if let error = library.errorMessage {
-                                        Text(error).font(.footnote).foregroundStyle(PocketTheme.accent)
-                                    }
-                                }
+                            } else if case .revealed(let photo) = model.phase {
+                                RevealedPhotoControls(photo: photo, model: model, library: library) { panel = .rolls }
+                                    .id(photo.id)
                             } else if case .saveFailed = model.phase {
                                 Text("Retry when you’re ready.")
                                     .font(.footnote)
@@ -109,6 +96,7 @@ struct CameraScreen: View {
             switch presented {
             case .rolls: RollsScreen(library: library)
             case .shelf: CameraShelfScreen(selected: model.camera, select: model.selectCamera)
+            case .settings: SettingsScreen(preferences: preferences)
             }
         }
     }
@@ -234,16 +222,11 @@ struct CameraScreen: View {
         // Make room for development/film controls once the original is safely stored.
         let controlsHeight: CGFloat
         switch model.phase {
-        case .ejecting, .developing, .revealed: controlsHeight = 390
+        case .revealed: controlsHeight = 434
+        case .ejecting, .developing: controlsHeight = 390
         default: controlsHeight = 270
         }
         return min(max(size.height - controlsHeight, 220), max(size.width - 56, 0) * 4 / 3)
-    }
-
-    private var nextPhoto: some View {
-        InstrumentButton(title: "Next photo") { Task { await model.nextPhoto() } }
-            .accessibilityIdentifier("photo.next")
-            .disabled(library.isMutating)
     }
 
     private var rollsButton: some View {
@@ -269,8 +252,17 @@ struct CameraScreen: View {
         .accessibilityIdentifier("camera.shelf")
     }
 
+    private var settingsButton: some View {
+        Button { panel = .settings } label: {
+            Image(systemName: "slider.horizontal.3")
+                .font(.system(size: 19, weight: .light)).frame(width: 44, height: 44)
+        }
+        .foregroundStyle(PocketTheme.paper)
+        .accessibilityLabel("Preferences").accessibilityIdentifier("camera.settings")
+    }
+
     private enum CameraPanel: String, Identifiable {
-        case rolls, shelf
+        case rolls, shelf, settings
         var id: String { rawValue }
     }
 }

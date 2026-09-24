@@ -3,14 +3,19 @@ import SwiftData
 import ImageIO
 import UniformTypeIdentifiers
 
-actor PhotoArchive: ModelActor, OriginalPhotoStoring {
+actor PhotoArchive: ModelActor, OriginalPhotoStoring, PhotoExportPreparing {
     nonisolated let modelContainer: ModelContainer
     nonisolated let modelExecutor: any ModelExecutor
     private let files: PhotoFiles
+    private let exports: ExportFiles
+    private let renderer: any FilmDerivativeRendering
+    private var renderingExports: Set<UUID> = []
 
-    init(root: URL, allowsSave: Bool = true) throws {
+    init(root: URL, allowsSave: Bool = true, exportRoot: URL? = nil, renderer: any FilmDerivativeRendering = FilmEngine.shared) throws {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         files = PhotoFiles(root: root)
+        exports = ExportFiles(root: exportRoot ?? root.appending(path: ".Exports"))
+        self.renderer = renderer
         let schema = Schema([PhotoRecord.self, RollRecord.self])
         let configuration = ModelConfiguration(schema: schema, url: root.appending(path: "Rolls.store"), allowsSave: allowsSave, cloudKitDatabase: .none)
         modelContainer = try ModelContainer(for: schema, configurations: [configuration])
@@ -18,6 +23,23 @@ actor PhotoArchive: ModelActor, OriginalPhotoStoring {
         context.autosaveEnabled = false
         modelExecutor = DefaultSerialModelExecutor(modelContext: context)
     }
+
+    func removeExpiredExports() throws { try exports.removeExpired() }
+
+    func prepareExport(for id: UUID) async throws -> PreparedExport {
+        guard !renderingExports.contains(id) else { throw PhotoExportError.preparing }
+        guard let record = try record(id) else { throw PhotoLibraryError.missingPhoto }
+        let capture = CapturedPhoto(id: id, createdAt: record.createdAt, originalURL: files.original(id))
+        let stock = FilmStock(rawValue: record.filmRawValue) ?? .p400
+        renderingExports.insert(id)
+        defer { renderingExports.remove(id) }
+        // Hold a deletion lease across the actor hop; derivatives live inside the capture folder.
+        let derivative = try await renderer.derivative(capture, stock: stock)
+        try Task.checkCancellation()
+        return try exports.copy(derivative, stock: stock)
+    }
+
+    func discardExport(_ id: UUID) throws { try exports.discard(id) }
 
     func save(_ capture: PendingCapture) throws -> CapturedPhoto {
         let photo = try files.save(capture)
@@ -106,6 +128,7 @@ actor PhotoArchive: ModelActor, OriginalPhotoStoring {
     }
 
     func delete(_ id: UUID) throws {
+        guard !renderingExports.contains(id) else { throw PhotoExportError.preparing }
         guard let photo = try record(id) else { throw PhotoLibraryError.missingPhoto }
         let staged = try files.stageDeletion(id)
         modelContext.delete(photo)

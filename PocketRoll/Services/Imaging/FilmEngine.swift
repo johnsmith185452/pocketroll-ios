@@ -2,7 +2,7 @@ import CoreImage
 import Foundation
 import ImageIO
 
-actor FilmEngine {
+actor FilmEngine: FilmDerivativeRendering {
     static let shared = FilmEngine()
     static let recipeVersion = 2
 
