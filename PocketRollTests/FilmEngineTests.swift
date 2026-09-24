@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreImage
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
@@ -7,6 +8,24 @@ import XCTest
 
 @MainActor
 final class FilmEngineTests: XCTestCase {
+    func testGrainDoesNotCreateBrightSpecklesOnAUniformMidtone() throws {
+        let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = CIContext(options: [.workingColorSpace: space, .outputColorSpace: space])
+        for size in [128, 360] {
+            let extent = CGRect(x: 0, y: 0, width: size, height: size)
+            let source = CIImage(color: CIColor(red: 0.5, green: 0.5, blue: 0.5)).cropped(to: extent)
+            for stock in FilmStock.allCases {
+                let result = try FilmRecipe.apply(stock, to: source)
+                let image = try XCTUnwrap(context.createCGImage(result, from: extent, format: .RGBA8, colorSpace: space))
+                let bytes = try pixels(image)
+                let reds = stride(from: 0, to: bytes.count, by: 4).map { Int(bytes[$0]) }
+                let low = try XCTUnwrap(reds.min())
+                let high = try XCTUnwrap(reds.max())
+                XCTAssertLessThanOrEqual(high - low, 32, "\(stock.rawValue) at \(size)px: uniform midtone range \(low)...\(high) contains excessive grain outliers.")
+            }
+        }
+    }
+
     func testEachFilmProducesDistinctPixelsAndMonoHasNeutralChannels() async throws {
         let fixture = try makeFixture()
         defer { try? FileManager.default.removeItem(at: fixture.root) }

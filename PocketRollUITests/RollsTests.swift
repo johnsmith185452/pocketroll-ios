@@ -35,7 +35,9 @@ final class RollsTests: XCTestCase {
         let delete = app.buttons["photo.delete"]
         scrollTo(delete, in: app)
         delete.tap()
-        app.buttons["Delete original and copies"].tap()
+        let confirmation = app.buttons["Delete original and copies"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 10), app.debugDescription)
+        confirmation.tap()
         XCTAssertTrue(app.otherElements["rolls.empty"].waitForExistence(timeout: 10))
         attach(app, name: "SIMULATED empty Rolls after deletion")
         app.terminate()
@@ -50,7 +52,7 @@ final class RollsTests: XCTestCase {
     @MainActor
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<5 {
-            if element.exists && element.isHittable { return }
+            if element.exists && element.isHittable && app.frame.insetBy(dx: 0, dy: 44).contains(element.frame) { return }
             app.swipeUp()
         }
         XCTAssertTrue(element.isHittable)
