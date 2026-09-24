@@ -9,10 +9,11 @@ export_attachments() {
             > artifacts/Settings-attachments.log 2>&1 || true
     fi
     if [[ -n "${device_id:-}" ]]; then
-        xcrun simctl spawn "$device_id" log show --last 20m --style compact \
-            --predicate 'subsystem == "com.endriartono.pocketroll"' 2>&1 \
-            | grep -F '[DEBUG-CM-AUDIO]' > artifacts/audio-diagnostic.log || true
-        cat artifacts/audio-diagnostic.log
+        container=$(xcrun simctl get_app_container "$device_id" com.endriartono.pocketroll data 2>/dev/null || true)
+        if [[ -n "$container" && -f "$container/Library/Caches/AudioTrace.txt" ]]; then
+            cp "$container/Library/Caches/AudioTrace.txt" artifacts/audio-diagnostic.log
+            cat artifacts/audio-diagnostic.log
+        fi
     fi
 }
 trap export_attachments EXIT

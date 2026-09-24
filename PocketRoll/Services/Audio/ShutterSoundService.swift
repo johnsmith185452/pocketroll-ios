@@ -1,4 +1,5 @@
 import AVFAudio
+import Foundation
 import OSLog
 
 @MainActor
@@ -11,6 +12,7 @@ final class ShutterSoundService {
     func prepare() {
         guard isEnabled, player == nil else { return }
         logger.notice("[DEBUG-CM-AUDIO] sound prepare entered")
+        trace("sound prepare entered")
         guard let url = Bundle.main.url(forResource: "pocket-shutter", withExtension: "wav") else {
             logger.error("Shutter sound resource is missing.")
             return
@@ -18,14 +20,19 @@ final class ShutterSoundService {
         do {
             // Ambient already mixes with other audio and respects the Silent switch.
             logger.notice("[DEBUG-CM-AUDIO] before setCategory")
+            trace("before setCategory")
             try AVAudioSession.sharedInstance().setCategory(.ambient)
             logger.notice("[DEBUG-CM-AUDIO] after setCategory")
+            trace("after setCategory")
             let player = try AVAudioPlayer(contentsOf: url)
             logger.notice("[DEBUG-CM-AUDIO] after player init")
+            trace("after player init")
             player.volume = 0.25
             logger.notice("[DEBUG-CM-AUDIO] before prepareToPlay")
+            trace("before prepareToPlay")
             player.prepareToPlay()
             logger.notice("[DEBUG-CM-AUDIO] after prepareToPlay")
+            trace("after prepareToPlay")
             self.player = player
         } catch { logger.notice("Optional shutter sound is unavailable.") }
     }
@@ -38,4 +45,19 @@ final class ShutterSoundService {
     }
 
     func suspend() { player?.stop() }
+
+    private func trace(_ stage: String) {
+        #if DEBUG && targetEnvironment(simulator)
+        let destination = URL.cachesDirectory.appending(path: "AudioTrace.txt")
+        let line = "\(Date().timeIntervalSince1970) [DEBUG-CM-AUDIO] \(stage)\n"
+        if !FileManager.default.fileExists(atPath: destination.path) {
+            _ = FileManager.default.createFile(atPath: destination.path, contents: Data())
+        }
+        if let handle = try? FileHandle(forWritingTo: destination) {
+            defer { try? handle.close() }
+            _ = try? handle.seekToEnd()
+            try? handle.write(contentsOf: Data(line.utf8))
+        }
+        #endif
+    }
 }
