@@ -78,7 +78,8 @@ actor PhotoArchive: ModelActor, OriginalPhotoStoring {
         guard let photo = try record(id) else { throw PhotoLibraryError.missingPhoto }
         let folder = files.directory(id).appending(path: "thumbnails", directoryHint: .isDirectory)
         let destination = folder.appending(path: "\(stock.rawValue)-v\(FilmEngine.recipeVersion).jpg")
-        if let source = CGImageSourceCreateWithURL(destination as CFURL, nil),
+        if FileManager.default.fileExists(atPath: destination.path),
+           let source = CGImageSourceCreateWithURL(destination as CFURL, nil),
            let image = CGImageSourceCreateImageAtIndex(source, 0, nil) { return image }
         let capture = CapturedPhoto(id: id, createdAt: photo.createdAt, originalURL: files.original(id))
         let image = try await FilmEngine.shared.preview(capture, stock: stock, maximumDimension: 360)

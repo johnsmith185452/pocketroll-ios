@@ -8,7 +8,7 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 7 SCOPE | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PENDING — PHASE 7 | Phase 6 passed; new storage and UI await authoritative Xcode build/tests |
+| MACOS CI | FIX AWAITING CI — PHASE 7 | Run 35960488723 at `98c91bb`: app build, 38 unit tests and 4/5 UI tests passed. Final empty-Rolls UI query failed; captured accessibility hierarchy proves deletion completed. Explicit empty-state grouping fixes the query contract; rerun pending |
 | SIMULATOR QA | PENDING — PHASE 7 | Phase 6 P400/MILK/MONO and print layout reviewed; Rolls/relaunch/delete await CI |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push the Phase 7 implementation, inspect its macOS CI result, fix failures and review Rolls screenshots. The eight archive tests cover real database reload, roll boundaries, journals/legacy recovery, interrupted deletes, missing files, metadata write failure and thumbnail cleanup. The new UI flow captures, changes film, favorites, relaunches and deletes. Once Phase 7 passes, checkpoint and proceed to Phase 8 Camera Shelf. Physical QA remains pending.
+First unfinished gate: inspect CI for the empty-state accessibility fix, then review Rolls screenshots and checkpoint Phase 7. Failure evidence is run 35960488723: Rolls displayed 0 kept and both empty-state labels, but lacked the container queried by the UI test. No storage failure or lingering detail route was found. The unchanged failed assertion remains the regression check; deletion is additionally checked after another relaunch. The eight archive tests cover real database reload, roll boundaries, journals/legacy recovery, interrupted deletes, missing files, metadata write failure and thumbnail cleanup. The new UI flow captures, changes film, favorites, relaunches and deletes. Once Phase 7 passes, checkpoint and proceed to Phase 8 Camera Shelf. Physical QA remains pending.
 
 ## Passed phase evidence
 

@@ -30,6 +30,7 @@ struct RollsScreen: View {
                                 .foregroundStyle(PocketTheme.secondary)
                         }
                         .padding(.vertical, 24)
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("rolls.empty")
                     }
                     ForEach(rolls, id: \.self) { roll in

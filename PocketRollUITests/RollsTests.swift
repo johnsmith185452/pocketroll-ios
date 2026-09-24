@@ -37,6 +37,12 @@ final class RollsTests: XCTestCase {
         delete.tap()
         app.buttons["Delete original and copies"].tap()
         XCTAssertTrue(app.otherElements["rolls.empty"].waitForExistence(timeout: 10))
+        attach(app, name: "SIMULATED empty Rolls after deletion")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["camera.rolls"].waitForExistence(timeout: 15))
+        app.buttons["camera.rolls"].tap()
+        XCTAssertTrue(app.otherElements["rolls.empty"].waitForExistence(timeout: 10))
         app.buttons["rolls.close"].tap()
         XCTAssertTrue(shutter.waitForExistence(timeout: 10))
     }
