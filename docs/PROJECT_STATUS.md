@@ -2,17 +2,18 @@
 
 Updated: 2026-09-24
 
-## Current phase: 12 — Settings relaunch fix validated in isolation; full Codemagic CI pending
+## Current phase: 12 — full Codemagic CI and unsigned iPhone archive passed
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 12 MACHINE SCOPE | Original icon, graphite launch, consistent Rolls navigation, validated support/privacy links and release identity |
 | WINDOWS CHECKS | PASS | Structure/whitespace/XML/JSON, 13 portable tests, YAML/Python syntax and opaque 1024px icon validated; original icon visually reviewed |
-| CODEMAGIC MACOS CI | PENDING — FIXED CANDIDATE | [First `ios-ci` run](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab4f123f1f4550f93d7c638) passed unsigned Release build/audit and 56 unit tests, then failed Settings relaunch. [Focused sound regression](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51518ad0af8544f4463de) passed with the audio-actor fix; full current `ios-ci` has not run |
-| UNIT / UI TESTS | PARTIAL — CURRENT CANDIDATE | 56 unit tests and eight primary UI tests passed before the first failure. The new focused sound regression passed on Codemagic. Full current candidate expects 56 unit + 10 primary UI + 4 secondary UI tests. Historical Phase 11: 54 unit + 9 primary UI + 4 secondary UI passed on GitHub macOS |
+| CODEMAGIC MACOS CI | PASS | [Full `ios-ci` run](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab5184f682cf30c3534f825) finished successfully at `f644879` on Mac mini M2, Xcode 26.6, iOS 26.5. Optimized Release bundle audit and both simulator test steps passed |
+| UNIT / UI TESTS | PASS — SIMULATOR | 56 unit, 10 primary UI (including original Settings and sound relaunch regression), and 4 secondary iPhone UI tests passed in the full Codemagic run. Historical Phase 11: 54 unit + 9 primary UI + 4 secondary UI passed on GitHub macOS |
 | SIMULATOR QA | PENDING — PHASE 12 | Review final Settings/Rolls shots and built icon metadata |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
-| BLOCKERS | ENGINEERING WORK ACTIVE | Owner connected the private repository to personal Codemagic. Run full `ios-ci` and unsigned archive; signing, physical QA and public-page approval remain later owner gates |
+| IPHONEOS ARCHIVE | PASS — UNSIGNED | [Codemagic archive](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51fc7876076c4c9000d90) at the same `f644879` source passed iPhoneOS/arm64 and actual Release bundle audit; project build number 13. Unsigned archive cannot be installed |
+| BLOCKERS | RELEASE GATES REMAIN | Signing, physical QA and public-page approval remain later owner gates |
 
 ## Completed setup
 
@@ -24,9 +25,9 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: run manual `ios-ci` on the cleaned fix candidate, then inspect the full Release audit, 56 unit, 10 primary UI and 4 secondary UI results. The first Codemagic run established 56 passing unit tests, eight passing primary UI tests, and a Settings relaunch timeout; Release build/audit passed. Focused repeats reproduced that timeout when sound was enabled. A bare relaunch, relaunch after opening Settings, and a Settings screenshot without preference changes passed quickly. Deferring only `AVAudioPlayer.prepareToPlay()` made the focused test pass in 38 seconds; moving audio work onto a serial actor made it pass in 28 seconds in [build 10](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51518ad0af8544f4463de). The extra diagnostic probes and markers have been removed, leaving the minimal sound regression and original Settings test. GitHub run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner due to billing; GitHub Actions is no longer the active Apple path. After full `ios-ci` passes, start manual `ios-archive` and inspect the actual iPhoneOS/arm64 archive and installed Xcode export help before signed delivery.
+First unfinished engineering gate: inspect installed Xcode export options before signed delivery and review final screenshot artifacts. The full [Codemagic `ios-ci` run](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab5184f682cf30c3534f825) passed Release audit, 56 unit, 10 primary UI and 4 secondary UI tests. The [unsigned archive](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51fc7876076c4c9000d90) passed 13 portable policy tests, iPhoneOS/arm64 and actual Release bundle audit at build number 13. The first Codemagic run had timed out after Settings relaunch with sound enabled; moving audio preparation onto a serial actor resolved the focused regression and full suite. The extra diagnostic probes and markers were removed, leaving the minimal sound regression and original Settings test. GitHub run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner due to billing; GitHub Actions is no longer the active Apple path.
 
-Independent Phases 13–14 preparation includes manual Codemagic unsigned archive, signed export and upload workflows, scripts/release.py with profile/preflight/cleanup checks, an eight-stage Windows owner wizard adapted to Codemagic secret entry, metadata/privacy/support drafts, TestFlight guide and evidence/checklist. No archive, signing or upload has executed. The interactive owner wizard was not run.
+Independent Phases 13–14 preparation includes manual Codemagic unsigned archive, signed export and upload workflows, scripts/release.py with profile/preflight/cleanup checks, an eight-stage Windows owner wizard adapted to Codemagic secret entry, metadata/privacy/support drafts, TestFlight guide and evidence/checklist. The unsigned archive passed; no signed export or upload has executed. The interactive owner wizard was not run.
 
 The support Site is privately deployed and awaits the owner's answer to a public-access question. Project ID `appgprj_6ab4dc6f667c819186a3313c720c6847`; checkout `C:/Users/endri/OneDrive/Dokumen/ChatGPT/pocketroll/pocketroll-support`; source `894610e8c37153cf1ebd57486f0acc863329030f`; version `appgprj_6ab4dc6f667c819186a3313c720c6847~appgver_7c9e2bf5bf6881918d5a80603d829686`; successful deployment `appgdep_6ab4dff91f208191a7900d6644646f30`. Review URL https://pocketroll-support.zay-kaliwang-1218.chatgpt.site and /privacy.html. Do not register a second site. Windows publishing uses Git Bash on PATH and TAR_OPTIONS=--force-local; do not store short-lived credentials. If public access is approved, change its audience and configure the real URLs in source/GitHub variables, then verify the final app build. Owner publisher/contact: POCKETROLL / endriartono1@gmail.com. Physical quality and purchases remain pending/deferred.
 

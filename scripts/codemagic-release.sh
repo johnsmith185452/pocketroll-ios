@@ -17,4 +17,13 @@ grep -Eq '^[[:space:]]+POCKETROLL[[:space:]]*$' artifacts/schemes.log || {
     echo 'Missing generated POCKETROLL scheme.' >&2
     exit 1
 }
+# Check the export vocabulary on the installed Xcode before owner signing setup.
+xcodebuild -help > artifacts/xcodebuild-help.log 2>&1
+for option in app-store-connect destination signingStyle signingCertificate provisioningProfiles uploadSymbols manageAppVersionAndBuildNumber -authenticationKeyPath -authenticationKeyID -authenticationKeyIssuerID; do
+    if ! grep -Fq -- "$option" artifacts/xcodebuild-help.log; then
+        printf 'Installed Xcode help does not list required export option: %s\n' "$option" >&2
+        exit 1
+    fi
+done
+echo 'PASS: installed Xcode lists the archive export and App Store Connect options used by release.py.'
 python3 scripts/release.py 2>&1 | tee artifacts/release-driver.log
