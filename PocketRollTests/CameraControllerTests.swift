@@ -4,6 +4,35 @@ import XCTest
 
 @MainActor
 final class CameraControllerTests: XCTestCase {
+    func testShelfSelectionRejectsUnknownCamerasWithoutChangingCaptureState() async {
+        let controller = CameraController(hardware: TestCamera(), originals: TestOriginalStore())
+        await controller.setActive(true)
+        XCTAssertFalse(controller.selectCamera("unimplemented-camera"))
+        XCTAssertEqual(controller.phase, .ready)
+        XCTAssertEqual(controller.camera, .pocket01)
+        XCTAssertTrue(controller.selectCamera(CameraDefinition.pocket01.id))
+        await controller.capture()
+        XCTAssertFalse(controller.selectCamera(CameraDefinition.pocket01.id))
+        guard case .ejecting = controller.phase else { return XCTFail("Shelf selection must not discard a print.") }
+    }
+
+    func testSelectingTheCurrentCameraPreservesItsCompatibleFilm() async {
+        let controller = CameraController(hardware: TestCamera(), originals: TestOriginalStore())
+        await controller.setActive(true)
+        await controller.capture()
+        guard case .ejecting(let photo) = controller.phase else { return XCTFail("Expected captured print.") }
+        controller.finishEjection(for: photo.id)
+        controller.development.advance(seconds: 12)
+        controller.selectFilm(.milk)
+        await controller.nextPhoto()
+        await controller.setActive(false)
+        XCTAssertTrue(controller.selectCamera(CameraDefinition.pocket01.id))
+        XCTAssertEqual(controller.film, .milk)
+        await controller.setActive(true)
+        XCTAssertEqual(controller.phase, .ready)
+        XCTAssertLessThanOrEqual(controller.maximumZoom, controller.camera.maximumZoom)
+    }
+
     func testDeniedPermissionNeverStartsHardware() async {
         let hardware = TestCamera(permission: .denied)
         let feedback = RecordingFeedback()

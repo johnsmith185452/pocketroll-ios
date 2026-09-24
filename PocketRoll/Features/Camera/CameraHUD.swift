@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CameraHUD: View {
     var stock: FilmStock = .p400
+    var camera: CameraDefinition = .pocket01
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -13,7 +14,7 @@ struct CameraHUD: View {
             VStack(alignment: .leading, spacing: 6) {
                 TechnicalLabel("POCKETROLL", color: PocketTheme.paper)
                     .accessibilityIdentifier("app.brand")
-                Text("POCKET 01")
+                Text(camera.name)
                     .font(.system(.title2, design: .monospaced, weight: .medium))
                     .foregroundStyle(PocketTheme.paper)
                     .accessibilityAddTraits(.isHeader)

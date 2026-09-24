@@ -6,13 +6,13 @@ struct CameraScreen: View {
     @Environment(\.openURL) private var openURL
     let model: CameraController
     let library: LibraryController
-    @State private var showingRolls = false
+    @State private var panel: CameraPanel?
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: PocketTheme.Space.section) {
-                    CameraHUD(stock: model.film)
+                    CameraHUD(stock: model.film, camera: model.camera)
                     #if DEBUG && targetEnvironment(simulator)
                     if SimulatorCaptureFixture.isEnabled {
                         TechnicalLabel("SIMULATOR TEST FRAME", color: PocketTheme.accent)
@@ -32,7 +32,7 @@ struct CameraScreen: View {
                     HStack {
                         TechnicalLabel(model.phase.statusLabel)
                         Spacer()
-                        if !model.phase.ownsPhoto { zoomControl }
+                        if !model.phase.ownsPhoto { shelfButton; zoomControl }
                     }
                     .frame(minHeight: 44)
 
@@ -92,20 +92,25 @@ struct CameraScreen: View {
             .clipped()
             .accessibilityIdentifier("camera.scroll")
         }
-        .task { await model.setActive(scenePhase == .active && !showingRolls) }
+        .task { await model.setActive(scenePhase == .active && panel == nil) }
         .onChange(of: scenePhase) { _, phase in
-            Task { await model.setActive(phase == .active && !showingRolls) }
+            Task { await model.setActive(phase == .active && panel == nil) }
         }
-        .onChange(of: showingRolls) { _, presented in
+        .onChange(of: panel) { previous, presented in
             Task {
-                if !presented, case .revealed(let photo) = model.phase, library.hasLoaded {
+                if previous == .rolls, presented == nil, case .revealed(let photo) = model.phase, library.hasLoaded {
                     if let saved = library.photos.first(where: { $0.id == photo.id }) { model.selectFilm(saved.film) }
                     else { await model.nextPhoto() }
                 }
-                await model.setActive(scenePhase == .active && !presented)
+                await model.setActive(scenePhase == .active && presented == nil)
             }
         }
-        .sheet(isPresented: $showingRolls) { RollsScreen(library: library) }
+        .sheet(item: $panel) { presented in
+            switch presented {
+            case .rolls: RollsScreen(library: library)
+            case .shelf: CameraShelfScreen(selected: model.camera, select: model.selectCamera)
+            }
+        }
     }
 
     private var expandsNotice: Bool {
@@ -242,7 +247,7 @@ struct CameraScreen: View {
     }
 
     private var rollsButton: some View {
-        Button { showingRolls = true } label: {
+        Button { panel = .rolls } label: {
             Image(systemName: "rectangle.stack")
                 .font(.system(size: 19, weight: .light))
                 .frame(width: PocketTheme.minimumTouchTarget, height: PocketTheme.minimumTouchTarget)
@@ -251,5 +256,21 @@ struct CameraScreen: View {
         .disabled(library.isMutating)
         .accessibilityLabel("Rolls")
         .accessibilityIdentifier("camera.rolls")
+    }
+
+    private var shelfButton: some View {
+        Button { panel = .shelf } label: {
+            Image(systemName: "camera.on.rectangle")
+                .font(.system(size: 19, weight: .light))
+                .frame(width: 44, height: 44)
+        }
+        .foregroundStyle(PocketTheme.paper)
+        .accessibilityLabel("Camera Shelf")
+        .accessibilityIdentifier("camera.shelf")
+    }
+
+    private enum CameraPanel: String, Identifiable {
+        case rolls, shelf
+        var id: String { rawValue }
     }
 }

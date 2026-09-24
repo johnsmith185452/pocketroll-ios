@@ -9,6 +9,7 @@ final class CameraController {
     private(set) var shutterSequence = 0
     let development: DevelopmentController
     private(set) var film: FilmStock = .p400
+    private(set) var camera: CameraDefinition = .pocket01
     private(set) var phase: CameraPhase {
         get { stateMachine.phase }
         set {
@@ -75,7 +76,7 @@ final class CameraController {
                 return
             }
             previewSource = connection.previewSource
-            maximumZoom = connection.maximumZoom
+            maximumZoom = min(connection.maximumZoom, camera.maximumZoom)
             flashModes = connection.flashModes
             if !flashModes.contains(flash) { flash = .off }
             zoomFactor = try await hardware.zoom(to: zoomFactor)
@@ -121,8 +122,17 @@ final class CameraController {
     }
 
     func selectFilm(_ stock: FilmStock) {
-        guard case .revealed = phase else { return }
+        guard case .revealed = phase, camera.stocks.contains(stock) else { return }
         film = stock
+    }
+
+    @discardableResult
+    func selectCamera(_ id: CameraDefinition.ID) -> Bool {
+        guard !phase.ownsPhoto, let selected = CameraDefinition.available.first(where: { $0.id == id }) else { return false }
+        camera = selected
+        if !selected.stocks.contains(film) { film = selected.defaultStock }
+        zoomFactor = min(zoomFactor, selected.maximumZoom)
+        return true
     }
 
     func finishEjection(for id: UUID) {

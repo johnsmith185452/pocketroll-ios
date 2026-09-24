@@ -2,14 +2,14 @@
 
 Updated: 2026-09-24
 
-## Current phase: 7 — Rolls and persistence
+## Current phase: 8 — Camera Shelf
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 7 | Recoverable SwiftData Rolls, stable exposure slots, thumbnails/detail/film/favorite/delete and bounded recipe v2 grain |
+| CODE COMPLETE | YES — PHASE 8 SCOPE | Pocket 01 definition, original vector camera silhouette, shelf selection, shared modal lifecycle and selection guards |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PASS | Run 35963780385 at `5724371`: unsigned build, all 39 unit tests and all 5 UI tests passed |
-| SIMULATOR QA | PASS — AUTOMATED FLOWS AND REVIEWED SCREENS | P400/MILK/MONO, contact sheet, scrolled detail and empty Rolls screenshots reviewed; bright outliers removed. Relaunch/favorite/delete and large-text controls passed |
+| MACOS CI | PENDING — PHASE 8 | Phase 7 passed at `5724371`; new shelf implementation and tests await CI |
+| SIMULATOR QA | PENDING — PHASE 8 | Phase 7 film/Rolls review passed; shelf screenshot and camera-resume flow await CI |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-Phase 7 gates passed and screenshots were reviewed. Next: Phase 8 Camera Shelf, with a small camera-definition model, Pocket 01 selection and navigation tests. Keep Pocket 01 as the sole working/free camera; preserve the current capture pipeline. After its CI and screenshot gate, proceed to Photos/share/preferences/privacy (Phase 9). Physical capture, motion, low-space recovery, backup/restore, VoiceOver and performance remain pending.
+First unfinished gate: push Phase 8, inspect its macOS CI, resolve any failures and review the Camera Shelf screenshot. Expected suite: 41 unit tests and 6 UI tests. Check unknown/active-print camera rejection, compatible film preservation, and camera resuming after selection. Then checkpoint and proceed to Phase 9 Photos add-only export, share, preferences and privacy. StoreKit stays gated on core/device stability. Physical QA remains pending.
 
 ## Passed phase evidence
 
