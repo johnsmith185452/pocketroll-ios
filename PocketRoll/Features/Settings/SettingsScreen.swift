@@ -11,11 +11,11 @@ struct SettingsScreen: View {
                     TechnicalLabel("POCKETROLL / PREFERENCES")
                     Text("Make it yours.").font(.system(.largeTitle, design: .monospaced, weight: .medium))
                     VStack(alignment: .leading, spacing: 16) {
-                        Toggle("Shutter haptics", isOn: $preferences.hapticsEnabled).accessibilityIdentifier("settings.haptics")
-                        Toggle("Mechanical sound", isOn: $preferences.soundEnabled).accessibilityIdentifier("settings.sound")
+                        Toggle("Shutter haptics", isOn: $preferences.hapticsEnabled).frame(minHeight: 44).accessibilityIdentifier("settings.haptics")
+                        Toggle("Mechanical sound", isOn: $preferences.soundEnabled).frame(minHeight: 44).accessibilityIdentifier("settings.sound")
                         Text("Optional sound respects Silent mode. The system camera sound is unchanged.")
                             .font(.footnote).foregroundStyle(PocketTheme.secondary)
-                        Toggle("Shake to develop", isOn: $preferences.shakeEnabled).accessibilityIdentifier("settings.shake")
+                        Toggle("Shake to develop", isOn: $preferences.shakeEnabled).frame(minHeight: 44).accessibilityIdentifier("settings.shake")
                         Text("Waiting and holding always work. Motion is used only while a print develops.")
                             .font(.footnote).foregroundStyle(PocketTheme.secondary)
                     }

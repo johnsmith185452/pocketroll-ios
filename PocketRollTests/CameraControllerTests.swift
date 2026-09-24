@@ -4,6 +4,39 @@ import XCTest
 
 @MainActor
 final class CameraControllerTests: XCTestCase {
+    func testBackgroundDuringSaveKeepsOriginalAndDefersDevelopmentUntilActive() async {
+        let store = SuspendedOriginalStore()
+        let controller = CameraController(hardware: TestCamera(), originals: store)
+        await controller.setActive(true)
+        let capture = Task { await controller.capture() }
+        await store.waitUntilSaving()
+        await controller.setActive(false)
+        XCTAssertTrue(controller.phase.ownsPhoto)
+        await store.finishSaving()
+        await capture.value
+        guard case .ejecting(let photo) = controller.phase else { return XCTFail("Backgrounding must preserve the saved print.") }
+        controller.finishEjection(for: photo.id)
+        controller.development.advance(seconds: 30)
+        XCTAssertEqual(controller.development.progress.value, 0)
+        await controller.setActive(true)
+        controller.development.advance(seconds: 12)
+        XCTAssertEqual(controller.phase, .revealed(photo))
+    }
+
+    func testBackgroundDuringStartupCannotPublishLateReadyState() async {
+        let hardware = TestCamera(pauseStart: true)
+        let controller = CameraController(hardware: hardware, originals: TestOriginalStore())
+        let opening = Task { await controller.setActive(true) }
+        await hardware.waitUntilStarting()
+        await controller.setActive(false)
+        await hardware.finishStarting()
+        await opening.value
+        XCTAssertEqual(controller.phase, .suspended)
+        await controller.capture()
+        let captures = await hardware.captureCount
+        XCTAssertEqual(captures, 0)
+    }
+
     func testShelfSelectionRejectsUnknownCamerasWithoutChangingCaptureState() async {
         let controller = CameraController(hardware: TestCamera(), originals: TestOriginalStore())
         await controller.setActive(true)

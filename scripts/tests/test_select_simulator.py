@@ -55,6 +55,24 @@ class SimulatorSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No available iPhone"):
             select_iphone({})
 
+    def test_layout_profiles_select_available_size_families(self):
+        current = runtime("26.0")
+        catalog = {"runtimes": [current], "devices": {current["identifier"]: [
+            device("compact", "iPhone SE (3rd generation)"),
+            device("regular", "iPhone 17"),
+            device("large", "iPhone 17 Pro Max"),
+            device("unavailable", "iPhone 18 Pro Max", available=False),
+        ]}}
+        self.assertEqual(select_iphone(catalog, "compact"), "compact")
+        self.assertEqual(select_iphone(catalog, "large"), "large")
+        self.assertEqual(select_iphone(catalog, "large", excluding="large"), "regular")
+
+    def test_secondary_selection_does_not_silently_repeat_the_only_device(self):
+        current = runtime("26.0")
+        catalog = {"runtimes": [current], "devices": {current["identifier"]: [device("only")]}}
+        with self.assertRaisesRegex(ValueError, "No available iPhone"):
+            select_iphone(catalog, "large", excluding="only")
+
 
 if __name__ == "__main__":
     unittest.main()

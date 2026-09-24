@@ -2,14 +2,14 @@
 
 Updated: 2026-09-24
 
-## Current phase: 9 — Export, preferences and privacy
+## Current phase: 11 — Production hardening (Phase 10 deferred)
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | YES — PHASE 9 SCOPE | Add-only Photos export, native share, independent temporary copies, render/deletion lease, persisted preferences and privacy copy |
+| CODE COMPLETE | YES — PHASE 11 MACHINE SCOPE | Release build/audit, two dynamically selected iPhones, native sharing/largest-text coverage, lifecycle regressions and 44pt preference rows |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PASS — PHASE 9 | Run 35967129879 at `90ae8bb`: unsigned build, 52 unit tests and 7 UI tests |
-| SIMULATOR QA | PASS — PHASE 9 SCOPE | Preferences/relaunch passed; Preferences and updated revealed-print screenshots reviewed |
+| MACOS CI | PENDING — PHASE 11 | Phase 9 passed at `90ae8bb`; expanded suite and Release audit await execution |
+| SIMULATOR QA | PENDING — PHASE 11 | Two-device screenshots, native sharing and largest-text export await execution/review |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished work: Phase 11 hardening. Add a Release simulator build with compiled-fixture/privacy audit, broader simulator layout coverage, native share-sheet smoke coverage and remaining lifecycle tests. Phase 10 StoreKit is deferred (D018), because physical core stability and paid product definitions are unverified; this does not block independent hardening and Phases 12–14 assets/release preparation. Physical Photos/share/performance QA remains pending. Continue automatically after each machine gate.
+First unfinished gate: push Phase 11, inspect expanded CI and fix failures. Expected: 54 unit + 9 UI tests on the primary available iPhone; 4 UI tests on a different available iPhone; unsigned Release build and built-bundle privacy/fixture audit. Review actual model names/screenshot dimensions, native activity sheet and largest-text export reachability. Windows checks and six portable selector tests passed. After this gate, proceed to Phase 12 original icon/launch/final visual assets, then freeze features and prepare Phases 13–14 signing/TestFlight/store materials. Phase 10 remains deferred (D018). Physical performance and iOS 18/device integrations stay pending.
 
 ## Passed phase evidence
 

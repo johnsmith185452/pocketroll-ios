@@ -103,3 +103,9 @@ Persist only shutter haptics (on), optional mechanical sound (off) and shake dev
 ## D018 — Defer purchases from the first release candidate
 
 Phase 10 is deferred under its existing acceptance gate. The free capture/develop/film/Rolls/export core passed machine tests, but physical stability has not been measured and no paid cameras or product definitions exist. Omit StoreKit, product identifiers, restore buttons and paywalls from this release candidate. Pocket 01 and all three implemented films remain included. A future monetization phase needs tested core quality, concrete paid behavior, App Store Connect products and sandbox/device purchase evidence. Continue independent hardening and release preparation now; this deferral is not a claim that purchases are implemented.
+
+## D019 — Release and broader simulator gates
+
+Phase 11 adds an unsigned optimized Release simulator build, then inspects the actual app bundle for camera/add-only Photos strings, deployment/family settings, bundled privacy manifest and absence of simulator-only fixture strings. Debug source conditionals alone are insufficient release evidence. CI discovers two distinct available iPhones on supported runtimes, preferring compact and large model families when present. Do not claim a specific screen size until the selected simulator and screenshots are inspected; no missing hard-coded model is required.
+
+The full suite runs on the first phone, with launch/largest-text/native-sharing UI coverage repeated on the second. Settings rows explicitly reserve 44pt. New controller tests cover backgrounding during startup and durable saving. These machine gates supplement, rather than replace, physical permission flows, VoiceOver, lowest-supported-OS testing, device memory and thermal measurements. No unmeasured Metal optimization or analytics is introduced.
