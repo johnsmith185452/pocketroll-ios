@@ -10,6 +10,7 @@
 | R002 | RESOLVED | Actual Release bundle advertised iPad because XcodeGen target presets overrode the project-level device family | Set iPhone family on each target; strict actual-bundle audit and full suite passed in run 35972950869 |
 | R001 | RELEASE BLOCKER | Bundle ID registration, signing team, icon assets, signed archive and distribution are unverified | Phases 12–14 and owner Apple account actions |
 | C001 | HISTORICAL BLOCKER / MIGRATION PENDING | GitHub rejected Phase 12 macOS job before runner allocation: failed recent payments or spending limit | GitHub macOS workflows are now manual references. Execute current candidate in personal Codemagic; no Apple validation is claimed until that passes |
+| T003 | INVESTIGATING | First Codemagic M2/Xcode 26.6 `ios-ci` run passed Release audit and 56 unit tests, then timed out querying the app after the settings UI test relaunched it; eight other primary UI tests passed | Re-run `SettingsTests` alone on the same runner and inspect its result before changing app code; [failed build](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab4f123f1f4550f93d7c638) |
 | Q001 | PENDING | No physical iPhone QA or performance evidence | Execute manual test matrix when a device build is available |
 
 CI failures belong here when persistent or externally blocked. Close issues with a concrete fix/evidence; preserve historical context in commits rather than claiming unrun checks passed.
