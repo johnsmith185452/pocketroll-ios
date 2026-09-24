@@ -2,17 +2,17 @@
 
 Updated: 2026-09-24
 
-## Current phase: 12 — Codemagic validation running; settings relaunch defect under diagnosis
+## Current phase: 12 — Settings relaunch fix validated in isolation; full Codemagic CI pending
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 12 MACHINE SCOPE | Original icon, graphite launch, consistent Rolls navigation, validated support/privacy links and release identity |
 | WINDOWS CHECKS | PASS | Structure/whitespace/XML/JSON, 13 portable tests, YAML/Python syntax and opaque 1024px icon validated; original icon visually reviewed |
-| CODEMAGIC MACOS CI | FAIL — UI TEST | [First `ios-ci` run](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab4f123f1f4550f93d7c638) passed unsigned Release build/audit and 56 unit tests, then failed one primary UI test after app relaunch; secondary layout tests were not reached |
-| UNIT / UI TESTS | PARTIAL — CURRENT CANDIDATE | 56 unit tests passed on Codemagic. Eight primary UI tests passed; Settings relaunch failed. Historical Phase 11: 54 unit + 9 primary UI + 4 secondary UI passed on GitHub macOS |
+| CODEMAGIC MACOS CI | PENDING — FIXED CANDIDATE | [First `ios-ci` run](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab4f123f1f4550f93d7c638) passed unsigned Release build/audit and 56 unit tests, then failed Settings relaunch. [Focused sound regression](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51518ad0af8544f4463de) passed with the audio-actor fix; full current `ios-ci` has not run |
+| UNIT / UI TESTS | PARTIAL — CURRENT CANDIDATE | 56 unit tests and eight primary UI tests passed before the first failure. The new focused sound regression passed on Codemagic. Full current candidate expects 56 unit + 10 primary UI + 4 secondary UI tests. Historical Phase 11: 54 unit + 9 primary UI + 4 secondary UI passed on GitHub macOS |
 | SIMULATOR QA | PENDING — PHASE 12 | Review final Settings/Rolls shots and built icon metadata |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
-| BLOCKERS | ENGINEERING WORK ACTIVE | Owner connected the private repository to personal Codemagic. Resolve T003 and rerun full `ios-ci`; signing, physical QA and public-page approval remain later owner gates |
+| BLOCKERS | ENGINEERING WORK ACTIVE | Owner connected the private repository to personal Codemagic. Run full `ios-ci` and unsigned archive; signing, physical QA and public-page approval remain later owner gates |
 
 ## Completed setup
 
@@ -24,7 +24,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: diagnose T003, fix the confirmed cause, and rerun manual `ios-ci`. The first Codemagic run established 56 passing unit tests, eight passing primary UI tests, and a Settings relaunch timeout; Release build/audit passed. Focused repeats confirmed the same timeout in isolation. A bare relaunch, relaunch after opening Settings, and Settings screenshot without preference changes passed quickly. Changing both preferences without a screenshot passed only after a roughly two-minute accessibility delay. Enabling sound alone plus a screenshot failed after relaunch, making optional audio preparation the leading hypothesis. Tagged simulator audio timing is now being collected in [focused build](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab5044b30e084b9986a78b6) from `d8fd512`; its temporary debug markers must be removed after diagnosis. GitHub run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner due to billing; GitHub Actions is no longer the active Apple path. After full `ios-ci` passes, start manual `ios-archive` and inspect the actual iPhoneOS/arm64 archive and installed Xcode export help before signed delivery.
+First unfinished gate: run manual `ios-ci` on the cleaned fix candidate, then inspect the full Release audit, 56 unit, 10 primary UI and 4 secondary UI results. The first Codemagic run established 56 passing unit tests, eight passing primary UI tests, and a Settings relaunch timeout; Release build/audit passed. Focused repeats reproduced that timeout when sound was enabled. A bare relaunch, relaunch after opening Settings, and a Settings screenshot without preference changes passed quickly. Deferring only `AVAudioPlayer.prepareToPlay()` made the focused test pass in 38 seconds; moving audio work onto a serial actor made it pass in 28 seconds in [build 10](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51518ad0af8544f4463de). The extra diagnostic probes and markers have been removed, leaving the minimal sound regression and original Settings test. GitHub run 35974738301 at `22e0295134bb74f0b362ab6db40daacb20a22fd1` never allocated a runner due to billing; GitHub Actions is no longer the active Apple path. After full `ios-ci` passes, start manual `ios-archive` and inspect the actual iPhoneOS/arm64 archive and installed Xcode export help before signed delivery.
 
 Independent Phases 13–14 preparation includes manual Codemagic unsigned archive, signed export and upload workflows, scripts/release.py with profile/preflight/cleanup checks, an eight-stage Windows owner wizard adapted to Codemagic secret entry, metadata/privacy/support drafts, TestFlight guide and evidence/checklist. No archive, signing or upload has executed. The interactive owner wizard was not run.
 
