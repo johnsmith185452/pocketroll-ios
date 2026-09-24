@@ -2,6 +2,17 @@ import XCTest
 
 final class SettingsTests: XCTestCase {
     @MainActor
+    func testRelaunchCameraWithoutChangingPreferences() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-test-camera", "--ui-test-library", UUID().uuidString]
+        app.launch()
+        XCTAssertTrue(app.buttons["camera.settings"].waitForExistence(timeout: 15))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["camera.settings"].waitForExistence(timeout: 15))
+    }
+
+    @MainActor
     func testPreferencesPersistAcrossRelaunchAndCloseReturnsToCamera() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-test-camera", "--ui-test-library", UUID().uuidString]
