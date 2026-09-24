@@ -6,9 +6,9 @@ Updated: 2026-09-24
 
 | Gate | Status | Evidence |
 | --- | --- | --- |
-| CODE COMPLETE | STORAGE IMPLEMENTED; VISUAL FIX UNDER DIAGNOSIS | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
+| CODE COMPLETE | YES — PHASE 7 FIXES AWAIT CI | SwiftData archive, capture journals, stable 24-exposure rolls, contact sheets/detail/film/favorite/delete, disk thumbnails and interrupted-operation recovery |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | IN PROGRESS — DIAGNOSTIC | Run 35962452600 at `8023c60`: app build passed; 39 unit tests (including new grain bounds) and 5 UI tests pending. Prior runs passed 38 unit tests; Rolls UI needed explicit accessibility grouping and fully visible test controls |
+| MACOS CI | IN PROGRESS — DIAGNOSTIC | Run 35962452600 at `8023c60`: new grain test reproduced 107–109-level outliers in all films at both sizes; 38 other unit tests passed. Rolls UI passed including deletion after relaunch; large-text smoke test needed repeated scrolling. Premultiplied-noise recipe v2 and scrolling fix await rerun |
 | SIMULATOR QA | IN PROGRESS | Contact sheet and detail reviewed. Bright grain speckles require correction (F003). Empty-Rolls grouping/deletion after relaunch awaits rerun |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: inspect CI for the Rolls scrolling regression and flat-field grain diagnostic, then fix confirmed issues and checkpoint Phase 7. Run 35961675676 again passed build and all 38 unit tests, but its UI flow missed the offscreen delete control before reaching the empty-state check. The test now scrolls controls fully inside the screen and waits for the confirmation dialog. Rolls screenshots exposed bright grain speckles; a new 128/360px uniform-midtone image test measures the pipeline before any recipe change. Failure evidence is run 35960488723: Rolls displayed 0 kept and both empty-state labels, but lacked the container queried by the UI test. No storage failure or lingering detail route was found. The unchanged failed assertion remains the regression check; deletion is additionally checked after another relaunch. The eight archive tests cover real database reload, roll boundaries, journals/legacy recovery, interrupted deletes, missing files, metadata write failure and thumbnail cleanup. The new UI flow captures, changes film, favorites, relaunches and deletes. Once Phase 7 passes, checkpoint and proceed to Phase 8 Camera Shelf. Physical QA remains pending.
+First unfinished gate: run macOS CI for recipe v2 and repeated large-text scrolling. Confirm all 39 unit and 5 UI tests pass and inspect fresh P400/MILK/MONO and Rolls screenshots. Grain regression is a four-second red-capable test from run 35962452600: a uniform midtone produced values 146/148 through 255 in all stocks at both 128 and 360px. Premultiplying the random RGBA input before the color matrix addresses the random-alpha amplification; v2 avoids old cached derivatives/thumbnails. Rolls storage/relaunch/delete flow passed that run. After this phase is green and visually reviewed, checkpoint and proceed to Phase 8 Camera Shelf. Hardware QA remains pending.
 
 ## Passed phase evidence
 

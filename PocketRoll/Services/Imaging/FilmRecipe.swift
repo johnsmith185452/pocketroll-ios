@@ -57,6 +57,9 @@ enum FilmRecipe {
         let grain = CIFilter.colorMatrix()
         let grainSize = max(1, max(extent.width, extent.height) / 1400)
         grain.inputImage = try output(random.outputImage)
+            // Random RGBA channels are independent. Premultiply before a color filter
+            // unpremultiplies them, otherwise small random alpha amplifies grain into white speckles.
+            .premultiplyingAlpha()
             .transformed(by: CGAffineTransform(scaleX: grainSize, y: grainSize))
             .cropped(to: extent)
         let amplitude = stock == .milk ? 0.025 : (stock == .mono ? 0.07 : 0.045)

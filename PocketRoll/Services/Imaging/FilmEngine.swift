@@ -4,7 +4,7 @@ import ImageIO
 
 actor FilmEngine {
     static let shared = FilmEngine()
-    static let recipeVersion = 1
+    static let recipeVersion = 2
 
     private let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
     private var renderingContext: CIContext?

@@ -28,7 +28,12 @@ final class AppLaunchTests: XCTestCase {
         header.name = "Accessibility text header"
         header.lifetime = .keepAlways
         add(header)
-        app.scrollViews["camera.scroll"].swipeUp()
+        let shutter = app.buttons["camera.shutter"]
+        // The largest text size can need more than one gesture. Check geometry, not swipe count.
+        for _ in 0..<5 {
+            if shutter.exists && app.frame.contains(shutter.frame) { break }
+            app.scrollViews["camera.scroll"].swipeUp()
+        }
         XCTAssertTrue(app.buttons["camera.shutter"].exists)
         XCTAssertTrue(app.frame.contains(app.buttons["camera.shutter"].frame))
         let screenshot = XCTAttachment(screenshot: app.screenshot())
