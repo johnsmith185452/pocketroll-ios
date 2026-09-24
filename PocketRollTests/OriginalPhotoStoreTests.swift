@@ -15,7 +15,7 @@ final class OriginalPhotoStoreTests: XCTestCase {
         XCTAssertEqual(saved.id, capture.id)
         XCTAssertEqual(saved.createdAt, capture.createdAt)
         let files = try FileManager.default.contentsOfDirectory(atPath: saved.originalURL.deletingLastPathComponent().path)
-        XCTAssertEqual(files, ["original.jpg"])
+        XCTAssertEqual(Set(files), ["original.jpg", "capture.json"])
     }
 
     func testExistingOriginalCannotBeOverwritten() async throws {
@@ -42,5 +42,16 @@ final class OriginalPhotoStoreTests: XCTestCase {
         } catch {
             XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
         }
+    }
+
+    func testRetryAfterOriginalWriteIsIdempotent() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = OriginalPhotoStore(root: root)
+        let capture = PendingCapture(data: Data([1, 2, 3]), film: .milk)
+        let first = try await store.save(capture)
+        let retried = try await store.save(capture)
+        XCTAssertEqual(first, retried)
+        XCTAssertEqual(try Data(contentsOf: first.originalURL), capture.data)
     }
 }

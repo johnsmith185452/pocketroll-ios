@@ -17,7 +17,7 @@ During phases 13–14 freeze feature work. Each item must have PASS, FAIL or MAN
 | StoreKit | FAIL | Deferred until core stable; omit monetization from release if gate unmet |
 | Icons and launch experience | FAIL | Final original app icons and launch review pending |
 | Debug code and release logging | FAIL | Audit release build for test paths, sensitive logs and placeholders |
-| Unit/UI tests and current macOS CI | FAIL | Phases 0–3 passed CI; final release-commit suite still required |
+| Unit/UI tests and current macOS CI | FAIL | Phases 0–6 passed CI; final release-commit suite still required |
 | Known bugs | FAIL | Review `KNOWN_ISSUES.md`; close release blockers |
 | Accessibility and device QA | FAIL | Complete manual matrix on supported devices |
 | Performance and thermal behavior | FAIL | Measured real-device evidence required |

@@ -4,7 +4,9 @@ struct CameraScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.openURL) private var openURL
-    @State private var model = AppDependencies.camera()
+    let model: CameraController
+    let library: LibraryController
+    @State private var showingRolls = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -40,11 +42,20 @@ struct CameraScreen: View {
                                 DevelopmentControls(model: model.development)
                             } else if case .revealed = model.phase {
                                 VStack(spacing: 16) {
-                                    FilmPicker(selection: model.film, select: model.selectFilm)
-                                    InstrumentButton(title: "Next photo") {
-                                        Task { await model.nextPhoto() }
+                                    FilmPicker(selection: model.film) { stock in
+                                        guard case .revealed(let photo) = model.phase else { return }
+                                        Task {
+                                            if await library.selectFilm(stock, for: photo.id) { model.selectFilm(stock) }
+                                        }
                                     }
-                                    .accessibilityIdentifier("photo.next")
+                                    .disabled(library.isMutating)
+                                    ViewThatFits(in: .horizontal) {
+                                        HStack(spacing: 20) { nextPhoto; rollsButton }
+                                        VStack(spacing: 12) { nextPhoto; rollsButton }
+                                    }
+                                    if let error = library.errorMessage {
+                                        Text(error).font(.footnote).foregroundStyle(PocketTheme.accent)
+                                    }
                                 }
                             } else if case .saveFailed = model.phase {
                                 Text("Retry when you’re ready.")
@@ -57,7 +68,7 @@ struct CameraScreen: View {
                         .frame(minHeight: 82)
                     } else {
                         HStack(spacing: 32) {
-                            secondaryControl("Rolls", symbol: "rectangle.stack")
+                            rollsButton
                             Spacer(minLength: 0)
                             ShutterButton(isEnabled: model.phase.allowsCapture) {
                                 Task { await model.capture() }
@@ -81,10 +92,20 @@ struct CameraScreen: View {
             .clipped()
             .accessibilityIdentifier("camera.scroll")
         }
-        .task { await model.setActive(scenePhase == .active) }
+        .task { await model.setActive(scenePhase == .active && !showingRolls) }
         .onChange(of: scenePhase) { _, phase in
-            Task { await model.setActive(phase == .active) }
+            Task { await model.setActive(phase == .active && !showingRolls) }
         }
+        .onChange(of: showingRolls) { _, presented in
+            Task {
+                if !presented, case .revealed(let photo) = model.phase, library.hasLoaded {
+                    if let saved = library.photos.first(where: { $0.id == photo.id }) { model.selectFilm(saved.film) }
+                    else { await model.nextPhoto() }
+                }
+                await model.setActive(scenePhase == .active && !presented)
+            }
+        }
+        .sheet(isPresented: $showingRolls) { RollsScreen(library: library) }
     }
 
     private var expandsNotice: Bool {
@@ -214,15 +235,21 @@ struct CameraScreen: View {
         return min(max(size.height - controlsHeight, 220), max(size.width - 56, 0) * 4 / 3)
     }
 
-    private func secondaryControl(_ title: String, symbol: String) -> some View {
-        Button {} label: {
-            Image(systemName: symbol)
+    private var nextPhoto: some View {
+        InstrumentButton(title: "Next photo") { Task { await model.nextPhoto() } }
+            .accessibilityIdentifier("photo.next")
+            .disabled(library.isMutating)
+    }
+
+    private var rollsButton: some View {
+        Button { showingRolls = true } label: {
+            Image(systemName: "rectangle.stack")
                 .font(.system(size: 19, weight: .light))
                 .frame(width: PocketTheme.minimumTouchTarget, height: PocketTheme.minimumTouchTarget)
         }
-        .foregroundStyle(PocketTheme.secondary)
-        .disabled(true)
-        .accessibilityLabel(title)
-        .accessibilityHint("Available in a later development phase")
+        .foregroundStyle(PocketTheme.paper)
+        .disabled(library.isMutating)
+        .accessibilityLabel("Rolls")
+        .accessibilityIdentifier("camera.rolls")
     }
 }

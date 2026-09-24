@@ -100,7 +100,7 @@ final class CameraController {
         do {
             let data = try await hardware.capture(request: request, flash: flash, rotation: captureRotation)
             guard !data.isEmpty else { throw CameraServiceError.emptyCapture }
-            let pending = PendingCapture(data: data, id: request.id, createdAt: request.createdAt)
+            let pending = PendingCapture(data: data, id: request.id, createdAt: request.createdAt, film: film)
             phase = .processing(pending)
             await preserve(pending)
         } catch {

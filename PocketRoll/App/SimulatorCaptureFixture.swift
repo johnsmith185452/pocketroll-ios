@@ -7,6 +7,12 @@ import UIKit
 enum SimulatorCaptureFixture {
     static var isEnabled: Bool { ProcessInfo.processInfo.arguments.contains("--ui-test-camera") }
     static var reduceMotion: Bool { isEnabled && ProcessInfo.processInfo.arguments.contains("--ui-test-reduce-motion") }
+    static let libraryID: UUID = {
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "--ui-test-library"), arguments.indices.contains(index + 1),
+           let id = UUID(uuidString: arguments[index + 1]) { return id }
+        return UUID()
+    }()
 
     static let image: UIImage = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).image { renderer in
         let context = renderer.cgContext

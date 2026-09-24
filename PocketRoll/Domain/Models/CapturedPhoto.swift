@@ -15,11 +15,13 @@ struct PendingCapture: Equatable, Sendable {
     let id: UUID
     let createdAt: Date
     let data: Data
+    let film: FilmStock
 
-    init(data: Data, id: UUID = UUID(), createdAt: Date = Date()) {
+    init(data: Data, id: UUID = UUID(), createdAt: Date = Date(), film: FilmStock = .p400) {
         self.id = id
         self.createdAt = createdAt
         self.data = data
+        self.film = film
     }
 }
 
