@@ -1,10 +1,10 @@
 # Windows → Codemagic → TestFlight
 
-Current state: the free app's Phase 11 build/tests passed on macOS. Phase 12's icon, launch and links still need Apple execution. Codemagic workflows are prepared but have not run; no signed build, upload or physical install is claimed.
+Current state: Phase 12's optimized Release build, bundle audit, 56 unit tests, 10 primary UI tests and 4 secondary UI tests passed on Codemagic. An unsigned iPhoneOS/arm64 archive also passed. No signed build, upload or physical install is claimed.
 
 ## 1. Verify the current candidate
 
-Follow [Codemagic setup](CODEMAGIC.md) to connect the private GitHub repository to a personal account. Manually start **ios-ci** on current `main`; inspect its actual Release audit, unit/UI tests, screenshots and commit SHA. Fix and rerun failures until green. Next run **ios-archive** on the same source to prove a real unsigned iPhoneOS/arm64 archive. It cannot be installed on your iPhone. These two workflows use no Apple credentials.
+The private GitHub repository is connected to the personal Codemagic account. [Full `ios-ci`](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab5184f682cf30c3534f825) passed at `f644879`; the [latest `ios-archive`](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab52469386684b4d08bd60b) passed at `e5322df`, which changed release-script checks and documentation but no app source. The unsigned archive cannot be installed on your iPhone. Future app-code changes require a fresh `ios-ci` run.
 
 ## 2. Complete Apple setup once
 

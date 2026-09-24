@@ -9,7 +9,7 @@ Candidate: 1.0.0. Public publisher POCKETROLL, support endriartono1@gmail.com. N
 | Simulator scope | iPhone 17e and iPhone 17 Pro Max, iOS 26.5; automated launch, large text and native sharing on both |
 | Screenshot review | Normal/Reduce Motion, developing print, all films, Rolls, Shelf, Preferences, native share and largest text reviewed during phases 4–11. Largest-text resolutions 1170×2532 and 1320×2868 |
 | Phase 12 source `f644879c45c938177dbe2fac655f371c442621dd` | [Codemagic CI](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab5184f682cf30c3534f825) PASS on M2/Xcode 26.6/iOS 26.5: optimized Release and actual-bundle audit, 56 unit + 10 primary UI + 4 second-iPhone UI tests. Includes original Settings relaunch and sound regression |
-| Archive / signed export / upload | [Unsigned iPhoneOS archive](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51fc7876076c4c9000d90) PASS at same source: build number 13, actual Release bundle audit and arm64 executable. Signed export/upload PENDING |
+| Archive / signed export / upload | [Unsigned iPhoneOS archive](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab52469386684b4d08bd60b) PASS at `e5322df`: build number 14, actual Release bundle audit and arm64 executable. Installed Xcode 26.6 lists all export options used by the script. Signed export/upload PENDING |
 | Real iPhone / iOS 18 / performance | PENDING. No measurements or physical integration results |
 
 ## Source audit
@@ -25,7 +25,7 @@ No app entitlements file or extra capability is requested. The signed workflow w
 ## Recoverable verification sequence
 
 1. Review Phase 12 screenshot artifacts from the passed `ios-ci` run.
-2. Verify Xcode 26.6 export option/help syntax and final Phase 12 screenshot artifacts before signed delivery.
+2. Review final Phase 12 screenshot artifacts before signed delivery.
 3. Review/fix the prepared signing path against installed Xcode; complete the owner wizard, public pages, `ios-export` and intentional `ios-testflight`.
 4. Record processed TestFlight build and physical QA; then complete store submission.
 

@@ -25,7 +25,7 @@ Release readiness: **FAIL — not ready for distribution.** Version 1.0.0 passed
 | Dynamic Type / Reduce Motion | MANUAL ACTION REQUIRED | Automated flows and screenshots passed two simulators; final physical accessibility review pending |
 | VoiceOver / iOS 18 runtime | MANUAL ACTION REQUIRED | No physical VoiceOver or minimum-OS runtime evidence |
 | Performance, memory, heat and low storage | MANUAL ACTION REQUIRED | Measurement plan prepared; no physical measurements. Do not mark from simulator timing |
-| Unsigned iPhoneOS archive | PASS | [Codemagic `ios-archive`](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab51fc7876076c4c9000d90) at the same source: build number 13, iPhoneOS/arm64 Release archive and bundle audit passed |
+| Unsigned iPhoneOS archive | PASS | [Codemagic `ios-archive`](https://codemagic.io/app/6ab4f0fb0aff2a04eed78ef5/build/6ab52469386684b4d08bd60b) at `e5322df`: build number 14, iPhoneOS/arm64 Release archive, bundle audit and installed Xcode export-option check passed |
 | Signed archive/export | MANUAL ACTION REQUIRED | Requires successful unsigned gate and owner signing setup; not attempted |
 | TestFlight upload/processing/install | MANUAL ACTION REQUIRED | Codemagic `ios-testflight` prepared; no upload, Apple processing or physical install attempted |
 | Store name/subtitle/description/keywords | MANUAL ACTION REQUIRED | APP_STORE_METADATA.md drafted; owner checks availability and approves final store copy |
