@@ -8,8 +8,8 @@ Updated: 2026-09-24
 | --- | --- | --- |
 | CODE COMPLETE | YES — PHASE 8 SCOPE | Pocket 01 definition, original vector camera silhouette, shelf selection, shared modal lifecycle and selection guards |
 | WINDOWS CHECKS | PASS | Repository, whitespace, JSON/XML and excluded-path checks passed; no TODO workarounds or forced unwraps/casts found |
-| MACOS CI | PENDING — PHASE 8 | Phase 7 passed at `5724371`; new shelf implementation and tests await CI |
-| SIMULATOR QA | PENDING — PHASE 8 | Phase 7 film/Rolls review passed; shelf screenshot and camera-resume flow await CI |
+| MACOS CI | PASS — PHASE 8 | Run 35965070656 at `fdc027e`: unsigned build, 41 unit tests and 6 UI tests |
+| SIMULATOR QA | PASS — PHASE 8 SCOPE | Camera Shelf screenshot reviewed; selection and camera-resume flow passed |
 | PHYSICAL DEVICE QA | PENDING | No device tests performed |
 | BLOCKERS | NONE | Private-repository macOS CI executed successfully |
 
@@ -23,7 +23,7 @@ Updated: 2026-09-24
 
 ## NEXT WORK
 
-First unfinished gate: push Phase 8, inspect its macOS CI, resolve any failures and review the Camera Shelf screenshot. Expected suite: 41 unit tests and 6 UI tests. Check unknown/active-print camera rejection, compatible film preservation, and camera resuming after selection. Then checkpoint and proceed to Phase 9 Photos add-only export, share, preferences and privacy. StoreKit stays gated on core/device stability. Physical QA remains pending.
+First unfinished work: Phase 9 Photos add-only export, system share, persisted sound/haptics/shake preferences and privacy. Use independent processed export copies and test deletion/render races, permission refusal and cleanup. Phase 8 is checkpointed before this larger change. StoreKit stays gated on core/device stability; independent hardening and release preparation should continue afterward. Physical QA remains pending.
 
 ## Passed phase evidence
 
@@ -39,5 +39,7 @@ First unfinished gate: push Phase 8, inspect its macOS CI, resolve any failures 
 - Phase 7: [run 35963780385](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35963780385), commit `572437103a8db581ba8ccb573ffbf8bafb0f7426`: unsigned build, 39 unit tests and 5 UI tests passed. Real temporary SwiftData storage covered reload, stable rolls, failed metadata writes, legacy/orphan originals, trash recovery and thumbnail deletion. Full capture/film/favorite/relaunch/delete/relaunch flow passed. Film v2 and Rolls screenshots reviewed. Fixed explicit empty-state accessibility grouping, scroll-to-visible UI interactions, and random-alpha grain amplification measured by a previously failing flat-field test.
 
 ## Manual QA still required
+
+Phase 8 evidence: [run 35965070656](https://github.com/johnsmith185452/pocketroll-ios/actions/runs/35965070656), commit `fdc027e88922123eab5a4dda12838413b0b6b649`. Pocket 01 Shelf, camera selection guards, film preservation and resume tests passed. Screenshot reviewed on 2026-09-24: original vector camera, included films and Use action are legible and reachable.
 
 Broader simulator/device layout matrix, VoiceOver review, camera lenses, capture performance, haptics, Core Motion, Photos integration, hardware safe-area behavior, thermal behavior and real-world performance. Signing, TestFlight and App Store operations are not attempted.
